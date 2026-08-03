@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard | Autism Vision AI</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo">
+
+            <h2>Autism Vision AI</h2>
+
+        </div>
+
+        <ul>
+
+            <li class="active">
+                <a href="{{ url_for('dashboard') }}">
+                    <i class="fa-solid fa-house"></i>
+                    Dashboard
+                </a>
+            </li>
+
+            <li>
+                <a href="{{ url_for('face_scan') }}">
+                    <i class="fa-solid fa-camera"></i>
+                    Face Scan
+                </a>
+            </li>
+
+            <li>
+                <a href="{{ url_for('patient_info') }}">
+                    <i class="fa-solid fa-user-doctor"></i>
+                    Patient Screening
+                </a>
+            </li>
+
+            <li>
+                <a href="{{ url_for('history') }}">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    History
+                </a>
+            </li>
+
+            <li>
+                <a href="{{ url_for('reports') }}">
+                    <i class="fa-solid fa-file-medical"></i>
+                    Reports
+                </a>
+            </li>
+
+            <li>
+                <a href="{{ url_for('about') }}">
+                    <i class="fa-solid fa-circle-info"></i>
+                    About
+                </a>
+            </li>
+
+            <li>
+                <a href="{{ url_for('logout') }}">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Logout
+                </a>
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="content">
+
+        <!-- Header -->
+        <div class="topbar">
+
+            <div>
+
+                <h1>Welcome Back 👋</h1>
+
+                <p>AI Powered Autism Detection Dashboard</p>
+
+            </div>
+
+            <div class="profile">
+
+                <i class="fa-solid fa-user-circle"></i>
+
+                Parent
+
+            </div>
+
+        </div>
+
+        <!-- Statistics -->
+        <div class="cards">
+
+            <div class="card">
+
+                <i class="fa-solid fa-camera"></i>
+
+                <h2>{{ total_predictions }}</h2>
+
+                <p>Face Scans</p>
+
+            </div>
+
+            <div class="card">
+
+                <i class="fa-solid fa-brain"></i>
+
+                <h2>{{ total_predictions }}</h2>
+
+                <p>Predictions</p>
+
+            </div>
+
+            <div class="card">
+
+                <i class="fa-solid fa-chart-line"></i>
+
+                <h2>98%</h2>
+
+                <p>Model Accuracy</p>
+
+            </div>
+
+            <div class="card">
+
+                <i class="fa-solid fa-file-circle-check"></i>
+
+                <h2>{{ total_reports }}</h2>
+
+                <p>Reports</p>
+
+            </div>
+
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="action-grid">
+
+            <div class="action-card">
+
+                <i class="fa-solid fa-camera-retro"></i>
+
+                <h2>Face Scan</h2>
+
+                <p>Upload a child's facial image and perform AI analysis.</p>
+
+                <a href="{{ url_for('face_scan') }}" class="btn">
+                    Open Face Scan
+                </a>
+
+            </div>
+
+            <div class="action-card">
+
+                <i class="fa-solid fa-user-check"></i>
+
+                <h2>Patient Screening</h2>
+
+                <p>Fill the AQ-10 questionnaire for autism screening.</p>
+
+                <a href="{{ url_for('patient_info') }}" class="btn">
+                    Start Screening
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- Recent Predictions -->
+        <div class="table-card">
+
+            <div class="table-header">
+
+                <h2>Recent Predictions</h2>
+
+                <a href="{{ url_for('history') }}" class="view-all">
+                    View All
+                </a>
+
+            </div>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Patient</th>
+
+                        <th>Prediction</th>
+
+                        <th>Confidence</th>
+
+                        <th>Date</th>
+
+                        <th>Status</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                {% if recent_predictions %}
+
+                    {% for row in recent_predictions %}
+
+                    <tr>
+
+                        <td>{{ row[1] }}</td>
+
+                        <td>{{ row[4] }}</td>
+
+                        <td>{{ "%.2f"|format(row[5]*100) }}%</td>
+
+                        <td>{{ row[6] }}</td>
+
+                        <td>
+
+                            {% if row[4] == "Autistic" %}
+
+                                <span class="warning">
+                                    Review
+                                </span>
+
+                            {% else %}
+
+                                <span class="success">
+                                    Completed
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <tr>
+
+                        <td colspan="5">
+                            No predictions available.
+                        </td>
+
+                    </tr>
+
+                {% endif %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+</body>
+</html>

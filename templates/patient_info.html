@@ -1,0 +1,211 @@
+{% extends "base.html" %}
+
+{% block title %}Patient Information | Autism Vision AI{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5 mb-5">
+
+    <div class="card shadow-lg">
+
+        <div class="card-header bg-primary text-white">
+            <h2 class="text-center">
+                Patient Information Form
+            </h2>
+        </div>
+
+        <div class="card-body">
+
+            <form action="{{ url_for('predict') }}" method="POST">
+
+                <!-- Patient Name -->
+                <div class="mb-3">
+                    <label class="form-label">Patient Name</label>
+                    <input type="text"
+                           class="form-control"
+                           name="patient_name"
+                           required>
+                </div>
+
+                <!-- Age -->
+                <div class="mb-3">
+                    <label class="form-label">Age</label>
+                    <input type="number"
+                           class="form-control"
+                           name="age"
+                           required>
+                </div>
+
+                <!-- Gender -->
+                <div class="mb-3">
+                    <label class="form-label">Gender</label>
+                    <select class="form-control" name="gender" required>
+                        <option value="">Select</option>
+                        <option value="m">Male</option>
+                        <option value="f">Female</option>
+                    </select>
+                </div>
+
+                <!-- AQ-10 Questions -->
+                <h4 class="mt-4 mb-3">AQ-10 Screening Questions</h4>
+
+                {% for i in range(1,11) %}
+
+                <div class="mb-3">
+                    <label class="form-label">
+                        Question {{ i }}
+                    </label>
+
+                    <select
+                        class="form-control"
+                        name="A{{i}}_Score"
+                        required>
+
+                        <option value="">Select</option>
+                        <option value="1">Yes</option>
+                        <option value="0">No</option>
+
+                    </select>
+
+                </div>
+
+                {% endfor %}
+
+                <!-- Ethnicity -->
+                <div class="mb-3">
+                    <label class="form-label">Ethnicity</label>
+
+                    <select class="form-control"
+                            name="ethnicity"
+                            required>
+
+                        <option value="White-European">White-European</option>
+                        <option value="Asian">Asian</option>
+                        <option value="Black">Black</option>
+                        <option value="Middle Eastern">Middle Eastern</option>
+                        <option value="South Asian">South Asian</option>
+                        <option value="Others">Others</option>
+
+                    </select>
+                </div>
+
+                <!-- Jaundice -->
+                <div class="mb-3">
+                    <label class="form-label">
+                        Born with Jaundice?
+                    </label>
+
+                    <select class="form-control"
+                            name="jaundice"
+                            required>
+
+                        <option value="yes">Yes</option>
+                        <option value="no">No</option>
+
+                    </select>
+
+                </div>
+
+                <!-- Family History -->
+                <div class="mb-3">
+                    <label class="form-label">
+                        Family Member has Autism?
+                    </label>
+
+                    <select class="form-control"
+                            name="autism"
+                            required>
+
+                        <option value="yes">Yes</option>
+                        <option value="no">No</option>
+
+                    </select>
+
+                </div>
+
+                <!-- Country -->
+                <div class="mb-3">
+                    <label class="form-label">
+                        Country
+                    </label>
+
+                    <input
+                        type="text"
+                        class="form-control"
+                        name="country_of_res"
+                        required>
+
+                </div>
+
+                <!-- Used App -->
+                <div class="mb-3">
+                    <label class="form-label">
+                        Used Autism App Before?
+                    </label>
+
+                    <select class="form-control"
+                            name="used_app_before"
+                            required>
+
+                        <option value="yes">Yes</option>
+                        <option value="no">No</option>
+
+                    </select>
+
+                </div>
+
+                <!-- AQ Score -->
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        AQ Test Total Score
+                    </label>
+
+                    <input
+                        type="number"
+                        class="form-control"
+                        name="result"
+                        min="0"
+                        max="10"
+                        required>
+
+                </div>
+
+                <!-- Relation -->
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Relation
+                    </label>
+
+                    <select class="form-control"
+                            name="relation"
+                            required>
+
+                        <option value="Self">Self</option>
+                        <option value="Parent">Parent</option>
+                        <option value="Relative">Relative</option>
+                        <option value="Health care professional">Health care professional</option>
+                        <option value="Others">Others</option>
+
+                    </select>
+
+                </div>
+
+                <button
+                    type="submit"
+                    class="btn btn-success btn-lg w-100">
+
+                    Predict Autism
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

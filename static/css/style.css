@@ -1,0 +1,164 @@
+/* ==========================================
+   Autism Vision AI
+   Global CSS
+========================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    background:#F5F9FF;
+
+    color:#1E293B;
+
+    overflow-x:hidden;
+
+}
+
+/* Links */
+
+a{
+
+    text-decoration:none;
+
+}
+
+/* Navbar */
+
+.navbar{
+
+    background:linear-gradient(90deg,#2563EB,#0EA5E9);
+
+    padding:15px 0;
+
+}
+
+.navbar-brand{
+
+    font-size:28px;
+
+    font-weight:700;
+
+    color:white !important;
+
+}
+
+.nav-link{
+
+    color:white !important;
+
+    margin-left:15px;
+
+    transition:.3s;
+
+}
+
+.nav-link:hover{
+
+    color:#E0F2FE !important;
+
+}
+
+.btn-light{
+
+    border-radius:10px;
+
+    font-weight:600;
+
+}
+
+/* Footer */
+
+footer{
+
+    background:#0F172A;
+
+    color:white;
+
+    text-align:center;
+
+    padding:20px;
+
+    margin-top:50px;
+
+}
+
+/* Utility Classes */
+
+.section-title{
+
+    font-size:40px;
+
+    font-weight:700;
+
+    text-align:center;
+
+    margin-bottom:20px;
+
+}
+
+.section-subtitle{
+
+    color:#64748B;
+
+    text-align:center;
+
+    margin-bottom:40px;
+
+}
+
+/* Animation */
+
+.fade-in{
+
+    animation:fadeIn .8s ease;
+
+}
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(25px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+    .section-title{
+
+        font-size:30px;
+
+    }
+
+    .navbar-brand{
+
+        font-size:24px;
+
+    }
+
+}

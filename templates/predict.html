@@ -1,0 +1,178 @@
+{% extends "base.html" %}
+
+{% block title %}Prediction | Autism Vision AI{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/predict.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <!-- Page Heading -->
+
+    <div class="text-center mb-5">
+
+        <h1 class="fw-bold text-primary">
+            Autism Detection & Prediction
+        </h1>
+
+        <p class="text-muted">
+            Upload a facial image or capture one using your webcam.
+        </p>
+
+    </div>
+
+    <div class="row">
+
+        <!-- Upload Card -->
+
+        <div class="col-lg-6 mb-4">
+
+            <div class="card shadow-lg border-0 h-100">
+
+                <div class="card-body text-center">
+
+                    <i class="fa-solid fa-image fa-4x text-primary mb-3"></i>
+
+                    <h3>Upload Image</h3>
+
+                    <p class="text-muted">
+
+                        Select a facial image from your computer.
+
+                    </p>
+
+                    <form
+                        action="/predict"
+                        method="POST"
+                        enctype="multipart/form-data">
+
+                        <input
+                            type="file"
+                            id="imageInput"
+                            name="image"
+                            class="form-control mb-3"
+                            accept="image/*">
+
+                        <img
+                            id="previewImage"
+                            src=""
+                            class="img-fluid rounded shadow mb-3"
+                            style="display:none; max-height:300px;">
+
+                        <button
+                            type="submit"
+                            class="btn btn-primary w-100">
+
+                            <i class="fa-solid fa-brain"></i>
+
+                            Predict Autism
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Webcam Card -->
+
+        <div class="col-lg-6 mb-4">
+
+            <div class="card shadow-lg border-0 h-100">
+
+                <div class="card-body text-center">
+
+                    <i class="fa-solid fa-camera fa-4x text-success mb-3"></i>
+
+                    <h3>Live Face Scan</h3>
+
+                    <p class="text-muted">
+
+                        Capture the child's face using your webcam.
+
+                    </p>
+
+                    <video
+                        id="video"
+                        width="100%"
+                        height="300"
+                        autoplay
+                        class="rounded border">
+                    </video>
+
+                    <canvas
+                        id="canvas"
+                        style="display:none;">
+                    </canvas>
+
+                    <div class="mt-3">
+
+                        <button
+                            id="startCamera"
+                            class="btn btn-success">
+
+                            <i class="fa-solid fa-video"></i>
+
+                            Start Camera
+
+                        </button>
+
+                        <button
+                            id="capture"
+                            class="btn btn-primary">
+
+                            <i class="fa-solid fa-camera"></i>
+
+                            Capture
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Prediction Result -->
+
+    <div class="card shadow mt-4">
+
+        <div class="card-body text-center">
+
+            <h3 class="mb-3">
+
+                Prediction Result
+
+            </h3>
+
+            <div id="predictionResult">
+
+                <h4 class="text-secondary">
+
+                    No prediction yet.
+
+                </h4>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block js %}
+<script src="{{ url_for('static', filename='js/predict.js') }}"></script>
+{% endblock %}

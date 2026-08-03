@@ -1,0 +1,372 @@
+/* ==========================================
+   Autism Vision AI - Login Page
+   Author: OpenAI
+========================================== */
+
+/* Background */
+body{
+    margin:0;
+    padding:0;
+    font-family:'Poppins',sans-serif;
+    background:#f4f8fc;
+}
+
+/* Main Container */
+
+.login-page{
+    display:flex;
+    min-height:100vh;
+}
+
+/* ==========================================
+   LEFT PANEL
+========================================== */
+
+.left-panel{
+
+    width:50%;
+    background:linear-gradient(135deg,#2563EB,#0EA5E9);
+    color:white;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:60px;
+}
+
+.brand{
+
+    max-width:500px;
+
+}
+
+.logo{
+
+    width:100px;
+    height:100px;
+
+    background:white;
+
+    color:#2563EB;
+
+    border-radius:50%;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-size:45px;
+
+    margin-bottom:25px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.15);
+
+}
+
+.brand h1{
+
+    font-size:42px;
+    font-weight:700;
+    margin-bottom:10px;
+
+}
+
+.brand h5{
+
+    color:#E0F2FE;
+    margin-bottom:20px;
+
+}
+
+.brand p{
+
+    line-height:30px;
+    color:#F1F5F9;
+
+}
+
+.brand ul{
+
+    list-style:none;
+    padding:0;
+    margin-top:35px;
+
+}
+
+.brand ul li{
+
+    font-size:18px;
+    margin-bottom:18px;
+
+}
+
+.brand ul li i{
+
+    margin-right:12px;
+
+}
+
+/* ==========================================
+   RIGHT PANEL
+========================================== */
+
+.right-panel{
+
+    width:50%;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:#F8FAFC;
+
+}
+
+/* Login Card */
+
+.login-card{
+
+    width:430px;
+
+    background:white;
+
+    padding:45px;
+
+    border-radius:25px;
+
+    box-shadow:0 20px 45px rgba(0,0,0,.12);
+
+    animation:fadeIn 0.8s ease;
+
+}
+
+.login-card h2{
+
+    text-align:center;
+
+    font-weight:700;
+
+    color:#1E293B;
+
+}
+
+.login-card p{
+
+    text-align:center;
+
+    color:#64748B;
+
+    margin-bottom:30px;
+
+}
+
+/* ==========================================
+   INPUTS
+========================================== */
+
+.input-group{
+
+    border-radius:12px;
+
+    overflow:hidden;
+
+    margin-bottom:18px;
+
+}
+
+.input-group-text{
+
+    background:#EFF6FF;
+
+    color:#2563EB;
+
+    border:none;
+
+}
+
+.form-control{
+
+    border:none;
+
+    padding:14px;
+
+    box-shadow:none !important;
+
+}
+
+.form-control:focus{
+
+    background:#fff;
+
+}
+
+.btn-outline-secondary{
+
+    border:none;
+
+    background:#EFF6FF;
+
+}
+
+/* ==========================================
+   Remember Me
+========================================== */
+
+.d-flex{
+
+    font-size:15px;
+
+}
+
+/* ==========================================
+   Login Button
+========================================== */
+
+.btn-primary{
+
+    background:#2563EB;
+
+    border:none;
+
+    padding:14px;
+
+    font-weight:600;
+
+    border-radius:12px;
+
+    transition:.3s;
+
+}
+
+.btn-primary:hover{
+
+    background:#1D4ED8;
+
+    transform:translateY(-2px);
+
+}
+
+/* ==========================================
+   LINKS
+========================================== */
+
+a{
+
+    text-decoration:none;
+
+    color:#2563EB;
+
+    transition:.3s;
+
+}
+
+a:hover{
+
+    color:#1D4ED8;
+
+}
+
+/* ==========================================
+   Animation
+========================================== */
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+        transform:translateY(30px);
+
+    }
+
+    to{
+
+        opacity:1;
+        transform:translateY(0);
+
+    }
+
+}
+
+/* ==========================================
+   Responsive
+========================================== */
+
+@media(max-width:992px){
+
+.login-page{
+
+    flex-direction:column;
+
+}
+
+.left-panel{
+
+    width:100%;
+
+    text-align:center;
+
+    padding:40px;
+
+}
+
+.right-panel{
+
+    width:100%;
+
+    padding:40px 20px;
+
+}
+
+.login-card{
+
+    width:100%;
+    max-width:450px;
+
+}
+
+}
+
+@media(max-width:576px){
+
+.logo{
+
+    width:80px;
+    height:80px;
+
+    font-size:35px;
+
+}
+
+.brand h1{
+
+    font-size:30px;
+
+}
+
+.brand h5{
+
+    font-size:18px;
+
+}
+
+.brand p{
+
+    font-size:15px;
+
+}
+
+.brand ul li{
+
+    font-size:16px;
+
+}
+
+.login-card{
+
+    padding:30px;
+
+}
+
+}
