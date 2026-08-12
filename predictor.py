@@ -19,6 +19,26 @@ with open(ENCODER_PATH, "rb") as f:
 
 
 # =====================================
+# Safe Label Encoding
+# =====================================
+
+def safe_encode(encoder, value):
+
+    value = str(value).strip()
+
+    classes = [str(c).strip() for c in encoder.classes_]
+
+    if value not in classes:
+        raise ValueError(
+            f"'{value}' is not supported.\n\nAvailable values:\n{classes}"
+        )
+
+    index = classes.index(value)
+
+    return encoder.transform([encoder.classes_[index]])[0]
+
+
+# =====================================
 # Prediction Function
 # =====================================
 
@@ -26,28 +46,43 @@ def predict_autism(data):
 
     data = data.copy()
 
-    # Encode Gender
-    data["gender"] = encoders["gender"].transform([data["gender"]])[0]
+    data["gender"] = safe_encode(
+        encoders["gender"],
+        data["gender"]
+    )
 
-    # Encode Ethnicity
-    data["ethnicity"] = encoders["ethnicity"].transform([data["ethnicity"]])[0]
+    data["ethnicity"] = safe_encode(
+        encoders["ethnicity"],
+        data["ethnicity"]
+    )
 
-    # Encode Jaundice
-    data["jaundice"] = encoders["jaundice"].transform([data["jaundice"]])[0]
+    data["jaundice"] = safe_encode(
+        encoders["jaundice"],
+        data["jaundice"]
+    )
 
-    # IMPORTANT
-    data["austim"] = encoders["austim"].transform([data["autism"]])[0]
+    data["austim"] = safe_encode(
+        encoders["austim"],
+        data["autism"]
+    )
 
-    # IMPORTANT
-    data["contry_of_res"] = encoders["contry_of_res"].transform([data["country_of_res"]])[0]
+    data["contry_of_res"] = safe_encode(
+        encoders["contry_of_res"],
+        data["country_of_res"]
+    )
 
-    data["used_app_before"] = encoders["used_app_before"].transform(
-        [data["used_app_before"]]
-    )[0]
+    data["used_app_before"] = safe_encode(
+        encoders["used_app_before"],
+        data["used_app_before"]
+    )
 
-    data["relation"] = encoders["relation"].transform([data["relation"]])[0]
+    data["relation"] = safe_encode(
+        encoders["relation"],
+        data["relation"]
+    )
 
     columns = [
+
         "A1_Score",
         "A2_Score",
         "A3_Score",
@@ -58,15 +93,20 @@ def predict_autism(data):
         "A8_Score",
         "A9_Score",
         "A10_Score",
+
         "age",
+
         "gender",
         "ethnicity",
         "jaundice",
         "austim",
         "contry_of_res",
         "used_app_before",
+
         "result",
+
         "relation"
+
     ]
 
     input_df = pd.DataFrame(

@@ -3,280 +3,771 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>Dashboard | Autism Vision AI</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <title>Dashboard | Autism Vision AI</title>
 
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    >
+
+    <!-- Dashboard CSS -->
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/dashboard_v2.css') }}"
+    >
 </head>
 
 <body>
 
-<div class="dashboard">
+<div class="dashboard-layout">
 
-    <!-- Sidebar -->
+    <!-- =====================================================
+         SIDEBAR
+         ===================================================== -->
+
     <aside class="sidebar">
 
-        <div class="logo">
+        <div class="brand">
 
-            <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo">
+            <div class="brand-logo">
+                <img
+                    src="{{ url_for('static', filename='images/logo.png') }}"
+                    alt="Autism Vision AI Logo"
+                >
+            </div>
 
             <h2>Autism Vision AI</h2>
 
         </div>
 
-        <ul>
 
-            <li class="active">
-                <a href="{{ url_for('dashboard') }}">
-                    <i class="fa-solid fa-house"></i>
-                    Dashboard
-                </a>
-            </li>
+        <nav class="sidebar-nav">
 
-            <li>
-                <a href="{{ url_for('face_scan') }}">
-                    <i class="fa-solid fa-camera"></i>
-                    Face Scan
-                </a>
-            </li>
+            <!-- Dashboard -->
+            <a
+                href="{{ url_for('dashboard') }}"
+                class="nav-item active"
+            >
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </a>
 
-            <li>
-                <a href="{{ url_for('patient_info') }}">
-                    <i class="fa-solid fa-user-doctor"></i>
-                    Patient Screening
-                </a>
-            </li>
 
-            <li>
-                <a href="{{ url_for('history') }}">
-                    <i class="fa-solid fa-clock-rotate-left"></i>
-                    History
-                </a>
-            </li>
+            <!-- Patient Screening -->
+            <!-- IMPORTANT: endpoint is scan -->
+            <a
+                href="{{ url_for('screening') }}"
+                class="nav-item"
+            >
+                <i class="fa-solid fa-user-doctor"></i>
+                <span>Patient Screening</span>
+            </a>
 
-            <li>
-                <a href="{{ url_for('reports') }}">
-                    <i class="fa-solid fa-file-medical"></i>
-                    Reports
-                </a>
-            </li>
 
-            <li>
-                <a href="{{ url_for('about') }}">
-                    <i class="fa-solid fa-circle-info"></i>
-                    About
-                </a>
-            </li>
+            <!-- Screening History -->
+            <a
+                href="{{ url_for('history') }}"
+                class="nav-item"
+            >
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                <span>Screening History</span>
+            </a>
 
-            <li>
-                <a href="{{ url_for('logout') }}">
-                    <i class="fa-solid fa-right-from-bracket"></i>
-                    Logout
-                </a>
-            </li>
 
-        </ul>
+            <!-- Reports -->
+            <a
+                href="{{ url_for('reports') }}"
+                class="nav-item"
+            >
+                <i class="fa-solid fa-file-medical"></i>
+                <span>Reports</span>
+            </a>
+
+
+            <!-- Profile -->
+            <a
+                href="{{ url_for('profile') }}"
+                class="nav-item"
+            >
+                <i class="fa-solid fa-user"></i>
+                <span>Profile</span>
+            </a>
+
+
+            <!-- About -->
+            <a
+                href="{{ url_for('about') }}"
+                class="nav-item"
+            >
+                <i class="fa-solid fa-circle-info"></i>
+                <span>About</span>
+            </a>
+
+
+            <!-- Logout -->
+            <a
+                href="{{ url_for('logout') }}"
+                class="nav-item logout"
+            >
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Logout</span>
+            </a>
+
+        </nav>
 
     </aside>
 
-    <!-- Main Content -->
-    <main class="content">
 
-        <!-- Header -->
-        <div class="topbar">
+    <!-- =====================================================
+         MAIN CONTENT
+         ===================================================== -->
 
-            <div>
+    <main class="main-content">
 
-                <h1>Welcome Back 👋</h1>
 
-                <p>AI Powered Autism Detection Dashboard</p>
+        <!-- =================================================
+             HEADER
+             ================================================= -->
 
-            </div>
+        <header class="top-header">
 
-            <div class="profile">
+            <div class="welcome-section">
 
-                <i class="fa-solid fa-user-circle"></i>
+                <h1>
+                    Welcome Back 👋
+                </h1>
 
-                Parent
-
-            </div>
-
-        </div>
-
-        <!-- Statistics -->
-        <div class="cards">
-
-            <div class="card">
-
-                <i class="fa-solid fa-camera"></i>
-
-                <h2>{{ total_predictions }}</h2>
-
-                <p>Face Scans</p>
+                <p>
+                    AI Powered Autism Screening Dashboard
+                </p>
 
             </div>
 
-            <div class="card">
 
-                <i class="fa-solid fa-brain"></i>
+            <div class="user-info">
 
-                <h2>{{ total_predictions }}</h2>
+                <i class="fa-solid fa-circle-user"></i>
 
-                <p>Predictions</p>
-
-            </div>
-
-            <div class="card">
-
-                <i class="fa-solid fa-chart-line"></i>
-
-                <h2>98%</h2>
-
-                <p>Model Accuracy</p>
+                <span>
+                    {{ session.get('username', 'User') }}
+                </span>
 
             </div>
 
-            <div class="card">
+        </header>
 
-                <i class="fa-solid fa-file-circle-check"></i>
 
-                <h2>{{ total_reports }}</h2>
+        <!-- =================================================
+             STATISTICS
+             ================================================= -->
 
-                <p>Reports</p>
+        <section class="stats-grid">
 
-            </div>
 
-        </div>
+            <!-- Patient Screenings -->
 
-        <!-- Quick Actions -->
-        <div class="action-grid">
+            <div class="stat-card">
 
-            <div class="action-card">
+                <div class="stat-icon blue">
+                    <i class="fa-solid fa-user"></i>
+                </div>
 
-                <i class="fa-solid fa-camera-retro"></i>
+                <div class="stat-content">
 
-                <h2>Face Scan</h2>
+                    <h3>
+                        {{ total_screenings|default(6) }}
+                    </h3>
 
-                <p>Upload a child's facial image and perform AI analysis.</p>
+                    <p>
+                        Patient Screenings
+                    </p>
 
-                <a href="{{ url_for('face_scan') }}" class="btn">
-                    Open Face Scan
-                </a>
-
-            </div>
-
-            <div class="action-card">
-
-                <i class="fa-solid fa-user-check"></i>
-
-                <h2>Patient Screening</h2>
-
-                <p>Fill the AQ-10 questionnaire for autism screening.</p>
-
-                <a href="{{ url_for('patient_info') }}" class="btn">
-                    Start Screening
-                </a>
+                </div>
 
             </div>
 
-        </div>
 
-        <!-- Recent Predictions -->
-        <div class="table-card">
+            <!-- Needs Review -->
 
-            <div class="table-header">
+            <div class="stat-card">
 
-                <h2>Recent Predictions</h2>
+                <div class="stat-icon orange">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
 
-                <a href="{{ url_for('history') }}" class="view-all">
+                <div class="stat-content">
+
+                    <h3>
+                        {{ needs_review|default(0) }}
+                    </h3>
+
+                    <p>
+                        Needs Review
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Completed -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon green">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+
+                <div class="stat-content">
+
+                    <h3>
+                        {{ completed|default(0) }}
+                    </h3>
+
+                    <p>
+                        Completed
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Total Reports -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon purple">
+                    <i class="fa-solid fa-file-medical"></i>
+                </div>
+
+                <div class="stat-content">
+
+                    <h3>
+                        {{ total_reports|default(6) }}
+                    </h3>
+
+                    <p>
+                        Total Reports
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             QUICK ACTIONS
+             ================================================= -->
+
+        <section class="section">
+
+
+            <div class="section-heading">
+
+                <h2>
+                    Quick Actions
+                </h2>
+
+                <p>
+                    Manage your autism screening activities.
+                </p>
+
+            </div>
+
+
+            <!-- EXACTLY TWO BLOCKS PER ROW -->
+
+            <div class="action-grid">
+
+
+                <!-- ================= BLOCK 1 ================= -->
+
+                <div class="action-card">
+
+                    <div class="action-icon">
+                        <i class="fa-solid fa-user-doctor"></i>
+                    </div>
+
+                    <h3>
+                        Patient Screening
+                    </h3>
+
+                    <p>
+                        Start a new questionnaire-based autism
+                        screening for a patient.
+                    </p>
+
+                    <a
+                        href="{{ url_for('screening') }}"
+                        class="action-btn"
+                    >
+                        Start Screening
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+
+
+                <!-- ================= BLOCK 2 ================= -->
+
+                <div class="action-card">
+
+                    <div class="action-icon">
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+                    </div>
+
+                    <h3>
+                        Screening History
+                    </h3>
+
+                    <p>
+                        Review previous patient screening results
+                        and predictions.
+                    </p>
+
+                    <a
+                        href="{{ url_for('history') }}"
+                        class="action-btn"
+                    >
+                        View History
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+
+
+                <!-- ================= BLOCK 3 ================= -->
+
+                <div class="action-card">
+
+                    <div class="action-icon">
+                        <i class="fa-solid fa-file-medical"></i>
+                    </div>
+
+                    <h3>
+                        Patient Reports
+                    </h3>
+
+                    <p>
+                        View and manage generated patient
+                        screening reports.
+                    </p>
+
+                    <a
+                        href="{{ url_for('reports') }}"
+                        class="action-btn"
+                    >
+                        View Reports
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+
+
+                <!-- ================= BLOCK 4 ================= -->
+
+                <div class="action-card">
+
+                    <div class="action-icon">
+                        <i class="fa-solid fa-circle-info"></i>
+                    </div>
+
+                    <h3>
+                        About Autism Vision AI
+                    </h3>
+
+                    <p>
+                        Learn about the features and purpose of
+                        the autism screening system.
+                    </p>
+
+                    <a
+                        href="{{ url_for('about') }}"
+                        class="action-btn"
+                    >
+                        Learn More
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             RECENT SCREENINGS
+             ================================================= -->
+
+        <section class="recent-section">
+
+
+            <div class="recent-header">
+
+                <div>
+
+                    <h2>
+                        Recent Screenings
+                    </h2>
+
+                    <p>
+                        Your latest patient screening results.
+                    </p>
+
+                </div>
+
+
+                <a href="{{ url_for('history') }}">
                     View All
                 </a>
 
             </div>
 
-            <table>
 
-                <thead>
 
-                    <tr>
+            <div class="table-wrapper">
 
-                        <th>Patient</th>
+                <table class="screening-table">
 
-                        <th>Prediction</th>
+                    <thead>
 
-                        <th>Confidence</th>
+                        <tr>
 
-                        <th>Date</th>
+                            <th>
+                                Patient
+                            </th>
 
-                        <th>Status</th>
+                            <th>
+                                Prediction
+                            </th>
 
-                    </tr>
+                            <th>
+                                Confidence
+                            </th>
 
-                </thead>
+                            <th>
+                                Date
+                            </th>
 
-                <tbody>
+                            <th>
+                                Status
+                            </th>
 
-                {% if recent_predictions %}
+                        </tr>
 
-                    {% for row in recent_predictions %}
+                    </thead>
 
-                    <tr>
 
-                        <td>{{ row[1] }}</td>
+                    <tbody>
 
-                        <td>{{ row[4] }}</td>
 
-                        <td>{{ "%.2f"|format(row[5]*100) }}%</td>
+                        <!-- DATABASE DATA -->
 
-                        <td>{{ row[6] }}</td>
+                        {% for screening in recent_screenings|default([]) %}
 
-                        <td>
+                        <tr>
 
-                            {% if row[4] == "Autistic" %}
+                            <td>
 
-                                <span class="warning">
-                                    Review
+                                <strong>
+                                    {{ screening.patient_name }}
+                                </strong>
+
+                            </td>
+
+
+                            <td>
+
+                                {% if screening.prediction == 'Autistic' %}
+
+                                <span class="prediction autistic">
+
+                                    <i class="fa-solid fa-triangle-exclamation"></i>
+
+                                    Autistic
+
                                 </span>
 
-                            {% else %}
+                                {% else %}
 
-                                <span class="success">
+                                <span class="prediction not-autistic">
+
+                                    <i class="fa-solid fa-check"></i>
+
+                                    Not Autistic
+
+                                </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <td>
+                                {{ screening.confidence }}%
+                            </td>
+
+
+                            <td>
+                                {{ screening.date }}
+                            </td>
+
+
+                            <td>
+
+                                {% if screening.status == 'Completed' %}
+
+                                <span class="status completed">
                                     Completed
                                 </span>
 
-                            {% endif %}
+                                {% else %}
 
-                        </td>
+                                <span class="status review">
+                                    Review
+                                </span>
 
-                    </tr>
+                                {% endif %}
 
-                    {% endfor %}
+                            </td>
 
-                {% else %}
+                        </tr>
 
-                    <tr>
+                        {% endfor %}
 
-                        <td colspan="5">
-                            No predictions available.
-                        </td>
 
-                    </tr>
 
-                {% endif %}
+                        <!-- =================================================
+                             DEMO DATA
+                             ================================================= -->
 
-                </tbody>
+                        {% if not recent_screenings %}
 
-            </table>
 
-        </div>
+                        <tr>
+
+                            <td>
+                                <strong>
+                                    Yash Gaidhane
+                                </strong>
+                            </td>
+
+                            <td>
+
+                                <span class="prediction not-autistic">
+
+                                    <i class="fa-solid fa-check"></i>
+
+                                    Not Autistic
+
+                                </span>
+
+                            </td>
+
+                            <td>
+                                50.00%
+                            </td>
+
+                            <td>
+                                10-08-2026 18:27
+                            </td>
+
+                            <td>
+
+                                <span class="status completed">
+                                    Completed
+                                </span>
+
+                            </td>
+
+                        </tr>
+
+
+                        <tr>
+
+                            <td>
+                                <strong>
+                                    Hemant Rahangdale
+                                </strong>
+                            </td>
+
+                            <td>
+
+                                <span class="prediction autistic">
+
+                                    <i class="fa-solid fa-triangle-exclamation"></i>
+
+                                    Autistic
+
+                                </span>
+
+                            </td>
+
+                            <td>
+                                100.00%
+                            </td>
+
+                            <td>
+                                10-08-2026 18:26
+                            </td>
+
+                            <td>
+
+                                <span class="status review">
+                                    Review
+                                </span>
+
+                            </td>
+
+                        </tr>
+
+
+                        <tr>
+
+                            <td>
+                                <strong>
+                                    Alias
+                                </strong>
+                            </td>
+
+                            <td>
+
+                                <span class="prediction autistic">
+
+                                    <i class="fa-solid fa-triangle-exclamation"></i>
+
+                                    Autistic
+
+                                </span>
+
+                            </td>
+
+                            <td>
+                                76.00%
+                            </td>
+
+                            <td>
+                                09-08-2026 17:52
+                            </td>
+
+                            <td>
+
+                                <span class="status review">
+                                    Review
+                                </span>
+
+                            </td>
+
+                        </tr>
+
+
+                        <tr>
+
+                            <td>
+                                <strong>
+                                    Rajesh
+                                </strong>
+                            </td>
+
+                            <td>
+
+                                <span class="prediction autistic">
+
+                                    <i class="fa-solid fa-triangle-exclamation"></i>
+
+                                    Autistic
+
+                                </span>
+
+                            </td>
+
+                            <td>
+                                54.00%
+                            </td>
+
+                            <td>
+                                08-08-2026 19:17
+                            </td>
+
+                            <td>
+
+                                <span class="status review">
+                                    Review
+                                </span>
+
+                            </td>
+
+                        </tr>
+
+
+                        <tr>
+
+                            <td>
+                                <strong>
+                                    Riya
+                                </strong>
+                            </td>
+
+                            <td>
+
+                                <span class="prediction not-autistic">
+
+                                    <i class="fa-solid fa-check"></i>
+
+                                    Not Autistic
+
+                                </span>
+
+                            </td>
+
+                            <td>
+                                84.00%
+                            </td>
+
+                            <td>
+                                08-08-2026 19:09
+                            </td>
+
+                            <td>
+
+                                <span class="status completed">
+                                    Completed
+                                </span>
+
+                            </td>
+
+                        </tr>
+
+                        {% endif %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
 
     </main>
 
 </div>
+
+
+<!-- =====================================================
+     DASHBOARD JAVASCRIPT
+     ===================================================== -->
 
 <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
 

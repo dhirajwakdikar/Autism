@@ -4,166 +4,627 @@
 <head>
 
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
     <title>Reports | Autism Vision AI</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
-
-    <style>
-
-        body{
-            background:#eef4ff;
-        }
-
-        .report-box{
-
-            max-width:1100px;
-            margin:40px auto;
-            background:white;
-            border-radius:15px;
-            padding:30px;
-            box-shadow:0 5px 20px rgba(0,0,0,.08);
-
-        }
-
-        h2{
-            color:#2f66f5;
-            font-weight:bold;
-        }
-
-        .table thead{
-            background:#2f66f5;
-            color:white;
-        }
-
-    </style>
+    <!-- Reports CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/reports.css') }}">
 
 </head>
 
 <body>
 
-<div class="container">
+<!-- =====================================================
+     SIDEBAR
+     ===================================================== -->
 
-<div class="report-box">
+<aside class="sidebar">
 
-<div class="d-flex justify-content-between mb-4">
+    <div class="logo">
 
-<h2>
+        <img src="{{ url_for('static', filename='images/logo.png') }}"
+             alt="Autism Vision AI">
 
-<i class="fas fa-file-medical"></i>
+        <h2>Autism Vision AI</h2>
 
-Generated Reports
+    </div>
 
-</h2>
 
-<a href="{{ url_for('dashboard') }}" class="btn btn-primary">
+    <ul class="sidebar-menu">
 
-<i class="fas fa-arrow-left"></i>
+        <!-- Dashboard -->
+        <li>
+            <a href="{{ url_for('dashboard') }}">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </a>
+        </li>
 
-Dashboard
 
-</a>
+        <!-- Face Scan -->
+        <li>
+            <a href="{{ url_for('face_scan') }}">
+                <i class="fa-solid fa-camera"></i>
+                <span>Face Scan</span>
+            </a>
+        </li>
 
-</div>
 
-<table class="table table-bordered table-hover text-center">
+        <!-- Patient Screening -->
+        <li>
+            <a href="{{ url_for('patient_info') }}">
+                <i class="fa-solid fa-user-doctor"></i>
+                <span>Patient Screening</span>
+            </a>
+        </li>
 
-<thead>
 
-<tr>
+        <!-- Patient History -->
+        <li>
+            <a href="{{ url_for('history') }}">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                <span>History</span>
+            </a>
+        </li>
 
-<th>ID</th>
 
-<th>Patient</th>
+        <!-- Reports -->
+        <li class="active">
+            <a href="{{ url_for('reports') }}">
+                <i class="fa-solid fa-file-medical"></i>
+                <span>Reports</span>
+            </a>
+        </li>
 
-<th>Age</th>
 
-<th>Prediction</th>
+        <!-- Profile -->
+        <li>
+            <a href="{{ url_for('profile') }}">
+                <i class="fa-solid fa-user"></i>
+                <span>Profile</span>
+            </a>
+        </li>
 
-<th>Confidence</th>
 
-<th>Date</th>
+        <!-- About -->
+        <li>
+            <a href="{{ url_for('about') }}">
+                <i class="fa-solid fa-circle-info"></i>
+                <span>About</span>
+            </a>
+        </li>
 
-<th>Action</th>
 
-</tr>
+        <!-- Logout -->
+        <li>
+            <a href="{{ url_for('logout') }}">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Logout</span>
+            </a>
+        </li>
 
-</thead>
+    </ul>
 
-<tbody>
+</aside>
 
-{% for row in predictions %}
 
-<tr>
+<!-- =====================================================
+     MAIN CONTENT
+     ===================================================== -->
 
-<td>{{ row[0] }}</td>
+<main class="main-content">
 
-<td>{{ row[1] }}</td>
 
-<td>{{ row[2] }}</td>
+    <!-- =================================================
+         TOP BAR
+         ================================================= -->
 
-<td>
+    <header class="topbar">
 
-{% if row[4]=="Autistic" %}
+        <div>
 
-<span class="badge bg-danger">
+            <h1>
+                Patient Reports
+            </h1>
 
-Autistic
+            <p>
+                View and manage your patient screening reports.
+            </p>
 
-</span>
+        </div>
 
-{% else %}
 
-<span class="badge bg-success">
+        <div class="profile">
 
-Not Autistic
+            <i class="fa-solid fa-circle-user"></i>
 
-</span>
+            <span>
+                {{ session.get("full_name", "Parent") }}
+            </span>
 
-{% endif %}
+        </div>
 
-</td>
+    </header>
 
-<td>
 
-{{ "%.2f"|format(row[5]*100) }} %
+    <!-- =================================================
+         FLASH MESSAGES
+         ================================================= -->
 
-</td>
+    {% with messages = get_flashed_messages(with_categories=true) %}
 
-<td>
+        {% if messages %}
 
-{{ row[6] }}
+            <div class="flash-container">
 
-</td>
+                {% for category, message in messages %}
 
-<td>
+                    <div class="flash-message {{ category }}">
 
-<button
-class="btn btn-success btn-sm"
-onclick="window.print()">
+                        {% if category == "success" %}
 
-<i class="fas fa-print"></i>
+                            <i class="fa-solid fa-circle-check"></i>
 
-Print
+                        {% elif category == "danger" %}
 
-</button>
+                            <i class="fa-solid fa-circle-exclamation"></i>
 
-</td>
+                        {% else %}
 
-</tr>
+                            <i class="fa-solid fa-circle-info"></i>
 
-{% endfor %}
+                        {% endif %}
 
-</tbody>
+                        <span>
+                            {{ message }}
+                        </span>
 
-</table>
+                    </div>
 
-</div>
+                {% endfor %}
 
-</div>
+            </div>
+
+        {% endif %}
+
+    {% endwith %}
+
+
+    <!-- =================================================
+         STATISTICS
+         ================================================= -->
+
+    <section class="statistics">
+
+
+        <!-- Total Reports -->
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+
+                <i class="fa-solid fa-file-medical"></i>
+
+            </div>
+
+            <div>
+
+                <h2>
+                    {{ predictions|length }}
+                </h2>
+
+                <p>
+                    Total Reports
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- Needs Review -->
+
+        <div class="stat-card">
+
+            <div class="stat-icon warning-icon">
+
+                <i class="fa-solid fa-triangle-exclamation"></i>
+
+            </div>
+
+            <div>
+
+                <h2>
+                    {{
+                        predictions
+                        |selectattr("prediction", "equalto", "Autistic")
+                        |list
+                        |length
+                    }}
+                </h2>
+
+                <p>
+                    Needs Review
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- Completed -->
+
+        <div class="stat-card">
+
+            <div class="stat-icon success-icon">
+
+                <i class="fa-solid fa-circle-check"></i>
+
+            </div>
+
+            <div>
+
+                <h2>
+                    {{
+                        predictions
+                        |selectattr("prediction", "equalto", "Not Autistic")
+                        |list
+                        |length
+                    }}
+                </h2>
+
+                <p>
+                    Completed
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================================
+         REPORT CARD
+         ================================================= -->
+
+    <section class="reports-card">
+
+
+        <!-- Header -->
+
+        <div class="reports-header">
+
+            <div>
+
+                <h2>
+                    Screening Reports
+                </h2>
+
+                <p>
+                    Your patient screening results are listed below.
+                </p>
+
+            </div>
+
+
+            <!-- Search -->
+
+            <div class="search-box">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input
+                    type="text"
+                    id="reportSearch"
+                    placeholder="Search patient..."
+                    autocomplete="off"
+                >
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             TABLE
+             ================================================= -->
+
+        {% if predictions %}
+
+            <div class="table-wrapper">
+
+                <table class="reports-table"
+                       id="reportsTable">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>#</th>
+
+                            <th>Patient</th>
+
+                            <th>Age</th>
+
+                            <th>Gender</th>
+
+                            <th>Prediction</th>
+
+                            <th>Confidence</th>
+
+                            <th>Date</th>
+
+                            <th>Status</th>
+
+                            <th>Action</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for row in predictions %}
+
+                            <tr class="report-row">
+
+
+                                <!-- Number -->
+
+                                <td>
+                                    {{ loop.index }}
+                                </td>
+
+
+                                <!-- Patient -->
+
+                                <td>
+
+                                    <div class="patient-info">
+
+                                        <div class="patient-icon">
+
+                                            <i class="fa-solid fa-user"></i>
+
+                                        </div>
+
+                                        <div>
+
+                                            <strong>
+                                                {{ row["patient_name"] or "Unknown Patient" }}
+                                            </strong>
+
+                                        </div>
+
+                                    </div>
+
+                                </td>
+
+
+                                <!-- Age -->
+
+                                <td>
+                                    {{ row["age"] if row["age"] is not none else "-" }}
+                                </td>
+
+
+                                <!-- Gender -->
+
+                                <td>
+                                    {{ row["gender"] or "-" }}
+                                </td>
+
+
+                                <!-- Prediction -->
+
+                                <td>
+
+                                    {% if row["prediction"] == "Autistic" %}
+
+                                        <span class="badge warning">
+
+                                            <i class="fa-solid fa-triangle-exclamation"></i>
+
+                                            Autistic
+
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="badge success">
+
+                                            <i class="fa-solid fa-check"></i>
+
+                                            Not Autistic
+
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+
+                                <!-- Confidence -->
+
+                                <td>
+
+                                    {% set conf_raw = row["confidence"] or 0 %}
+
+                                        <div class="confidence-wrapper">
+
+                                            <span class="confidence-value">
+
+                                                {% if conf_raw <= 1 %}
+                                                    {{ "%.2f"|format(conf_raw * 100) }}%
+                                                {% else %}
+                                                    {{ "%.2f"|format(conf_raw) }}%
+                                                {% endif %}
+
+                                            </span>
+
+                                            <div class="confidence-bar">
+
+                                                <div
+                                                    class="confidence-fill"
+                                                    style="width: {{ [ (conf_raw * 100 if conf_raw <= 1 else conf_raw), 100]|min|round(2) }}%;">
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+
+                                </td>
+
+
+                                <!-- Date -->
+
+                                <td>
+
+                                    <span class="date-text">
+
+                                        {{ row["created_at"] or "-" }}
+
+                                    </span>
+
+                                </td>
+
+
+                                <!-- Status -->
+
+                                <td>
+
+                                    {% if row["prediction"] == "Autistic" %}
+
+                                        <span class="status warning">
+                                            Review
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="status success">
+                                            Completed
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+
+                                <!-- Actions -->
+
+                                <td>
+
+                                    <div class="actions">
+
+
+                                        <!-- VIEW REPORT -->
+
+                                        <a
+                                            href="{{ url_for('report', patient_id=row['id']) }}"
+                                            class="action-btn view-btn"
+                                            title="View Report"
+                                        >
+
+                                            <i class="fa-solid fa-eye"></i>
+
+                                        </a>
+
+
+                                        <!-- DELETE -->
+
+                                        <form
+                                            method="POST"
+                                            action="{{ url_for('delete', patient_id=row['id']) }}"
+                                            class="delete-form"
+                                        >
+
+                                            <button
+                                                type="submit"
+                                                class="action-btn delete-btn"
+                                                title="Delete Report"
+                                            >
+
+                                                <i class="fa-solid fa-trash"></i>
+
+                                            </button>
+
+                                        </form>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+        {% else %}
+
+
+            <!-- =================================================
+                 EMPTY STATE
+                 ================================================= -->
+
+            <div class="empty-state">
+
+                <div class="empty-icon">
+
+                    <i class="fa-solid fa-file-medical"></i>
+
+                </div>
+
+                <h2>
+                    No Reports Yet
+                </h2>
+
+                <p>
+                    Complete a patient screening to generate your first report.
+                </p>
+
+                <a
+                    href="{{ url_for('patient_info') }}"
+                    class="primary-btn"
+                >
+
+                    <i class="fa-solid fa-user-check"></i>
+
+                    Start Patient Screening
+
+                </a>
+
+            </div>
+
+
+        {% endif %}
+
+
+    </section>
+
+</main>
+
+
+<!-- =====================================================
+     JAVASCRIPT
+     ===================================================== -->
+
+<script src="{{ url_for('static', filename='js/reports.js') }}"></script>
 
 </body>
 

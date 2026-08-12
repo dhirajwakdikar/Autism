@@ -1,34 +1,48 @@
-// ==========================================
+// =========================================================
 // Autism Vision AI
-// Result Page
-// ==========================================
+// Prediction Result JavaScript
+// =========================================================
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    const progressBar = document.querySelector(".progress-bar");
+    console.log("Prediction Result Page Loaded");
 
-    if(progressBar){
+    // -----------------------------------------------------
+    // Print Report
+    // -----------------------------------------------------
 
-        let width = 0;
+    const printButton = document.querySelector(".print-btn");
 
-        const target = 96;
+    if (printButton) {
 
-        const interval = setInterval(function(){
+        printButton.addEventListener("click", function () {
 
-            if(width >= target){
+            window.print();
 
-                clearInterval(interval);
+        });
 
-            }else{
+    }
 
-                width++;
 
-                progressBar.style.width = width + "%";
-                progressBar.innerHTML = width + "%";
+    // -----------------------------------------------------
+    // Animate confidence bar
+    // -----------------------------------------------------
 
-            }
+    const confidenceFill =
+        document.querySelector(".confidence-fill");
 
-        },20);
+    if (confidenceFill) {
+
+        const targetWidth =
+            confidenceFill.style.width;
+
+        confidenceFill.style.width = "0%";
+
+        setTimeout(function () {
+
+            confidenceFill.style.width = targetWidth;
+
+        }, 150);
 
     }
 

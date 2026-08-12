@@ -1,122 +1,81 @@
-// ==========================================
-// Autism Vision AI
-// Home Page JavaScript
-// ==========================================
-
 document.addEventListener("DOMContentLoaded", function () {
 
-    console.log("Home Page Loaded Successfully");
+    // Smooth scrolling for internal links
+    document.querySelectorAll('a[href^="#"]').forEach(function (link) {
 
-    // =====================================
-    // Smooth Scroll
-    // =====================================
+        link.addEventListener("click", function (event) {
 
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            const targetId = this.getAttribute("href");
 
-        anchor.addEventListener("click", function (e) {
+            if (!targetId || targetId === "#") {
+                return;
+            }
 
-            e.preventDefault();
-
-            const target = document.querySelector(this.getAttribute("href"));
+            const target = document.querySelector(targetId);
 
             if (target) {
+                event.preventDefault();
 
                 target.scrollIntoView({
-
-                    behavior: "smooth"
-
+                    behavior: "smooth",
+                    block: "start"
                 });
-
             }
-
         });
 
     });
 
-    // =====================================
-    // Feature Card Hover Effect
-    // =====================================
 
-    const cards = document.querySelectorAll(".feature-card");
+    // Small protection against broken hero image
+    const heroImage = document.querySelector(".hero-image");
 
-    cards.forEach(card => {
+    if (heroImage) {
 
-        card.addEventListener("mouseenter", function () {
+        heroImage.addEventListener("error", function () {
 
-            this.style.transform = "translateY(-10px)";
+            this.style.display = "none";
 
-        });
+            const card = this.closest(".hero-image-card");
 
-        card.addEventListener("mouseleave", function () {
+            if (card) {
 
-            this.style.transform = "translateY(0px)";
+                card.classList.add("image-error");
 
-        });
+                card.innerHTML = `
+                    <div style="
+                        height: 430px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        text-align: center;
+                        color: #7187a8;
+                        background: #f5f8fd;
+                        border-radius: 17px;
+                        padding: 30px;
+                    ">
+                        <div>
+                            <i class="fa-solid fa-image"
+                               style="
+                                   font-size: 50px;
+                                   color: #2864e8;
+                                   margin-bottom: 15px;
+                               ">
+                            </i>
 
-    });
+                            <p>
+                                Hero image not found.
+                            </p>
 
-    // =====================================
-    // Hero Button Animation
-    // =====================================
-
-    const buttons = document.querySelectorAll(".btn-primary");
-
-    buttons.forEach(btn => {
-
-        btn.addEventListener("mouseenter", function () {
-
-            this.style.transform = "scale(1.05)";
-
-        });
-
-        btn.addEventListener("mouseleave", function () {
-
-            this.style.transform = "scale(1)";
-
-        });
-
-    });
-
-    // =====================================
-    // Counter Animation
-    // =====================================
-
-    const counters = document.querySelectorAll(".counter");
-
-    counters.forEach(counter => {
-
-        const target = counter.innerText;
-
-        if (target.includes("%") || target.includes("+") || target.includes("/")) {
-
-            return;
-
-        }
-
-        let count = 0;
-
-        const update = () => {
-
-            const final = +target;
-
-            count += Math.ceil(final / 100);
-
-            if (count < final) {
-
-                counter.innerText = count;
-
-                requestAnimationFrame(update);
-
-            } else {
-
-                counter.innerText = final;
-
+                            <small>
+                                Make sure hero.png is inside
+                                static/images/
+                            </small>
+                        </div>
+                    </div>
+                `;
             }
+        });
 
-        };
-
-        update();
-
-    });
+    }
 
 });

@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Patient Report | Autism Vision AI</title>
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/single_report.css') }}">
+
+</head>
+
+<body>
+
+
+<!-- =====================================================
+     PAGE
+     ===================================================== -->
+
+<div class="report-page">
+
+
+    <!-- =================================================
+         HEADER
+         ================================================= -->
+
+    <div class="report-header">
+
+        <div>
+
+            <h1>
+
+                <i class="fa-solid fa-file-medical"></i>
+
+                Patient Report
+
+            </h1>
+
+            <p>
+                Autism Vision AI Patient Screening Report
+            </p>
+
+        </div>
+
+
+        <div class="header-actions">
+
+            <button
+                type="button"
+                onclick="window.print()"
+                class="print-btn"
+            >
+
+                <i class="fa-solid fa-print"></i>
+
+                Print Report
+
+            </button>
+
+
+            <a
+                href="{{ url_for('reports') }}"
+                class="back-btn"
+            >
+
+                <i class="fa-solid fa-arrow-left"></i>
+
+                Back to Reports
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         PATIENT INFORMATION
+         ================================================= -->
+
+    <section class="report-card">
+
+        <div class="card-title">
+
+            <i class="fa-solid fa-user"></i>
+
+            <h2>
+                Patient Information
+            </h2>
+
+        </div>
+
+
+        <div class="information-grid">
+
+
+            <div class="information-item">
+
+                <span>
+                    Patient Name
+                </span>
+
+                <strong>
+                    {{ patient["patient_name"] or "Unknown" }}
+                </strong>
+
+            </div>
+
+
+            <div class="information-item">
+
+                <span>
+                    Age
+                </span>
+
+                <strong>
+                    {{ patient["age"] or "-" }}
+                </strong>
+
+            </div>
+
+
+            <div class="information-item">
+
+                <span>
+                    Gender
+                </span>
+
+                <strong>
+                    {{ patient["gender"] or "-" }}
+                </strong>
+
+            </div>
+
+
+            <div class="information-item">
+
+                <span>
+                    Report Date
+                </span>
+
+                <strong>
+                    {{ patient["created_at"] }}
+                </strong>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================================
+         PREDICTION RESULT
+         ================================================= -->
+
+    <section class="result-card">
+
+
+        <div class="result-icon
+            {% if patient['prediction'] == 'Autistic' %}
+                result-warning
+            {% else %}
+                result-success
+            {% endif %}
+        ">
+
+            {% if patient["prediction"] == "Autistic" %}
+
+                <i class="fa-solid fa-triangle-exclamation"></i>
+
+            {% else %}
+
+                <i class="fa-solid fa-circle-check"></i>
+
+            {% endif %}
+
+        </div>
+
+
+        <div class="result-content">
+
+            <span class="result-label">
+                AI Screening Result
+            </span>
+
+
+            <h2>
+
+                {{ patient["prediction"] }}
+
+            </h2>
+
+
+            <p>
+
+                Confidence:
+
+                <strong>
+
+                    {{ "%.2f"|format((patient["confidence"] or 0) * 100) }}%
+
+                </strong>
+
+            </p>
+
+
+            <div class="large-confidence-bar">
+
+                <div
+                    class="large-confidence-fill"
+                    style="width: {{ ((patient["confidence"] or 0) * 100)|round(2) }}%;"
+                ></div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================================
+         AQ-10 / SCREENING INFORMATION
+         ================================================= -->
+
+    <section class="report-card">
+
+        <div class="card-title">
+
+            <i class="fa-solid fa-brain"></i>
+
+            <h2>
+                Screening Result
+            </h2>
+
+        </div>
+
+
+        <div class="screening-result">
+
+
+            {% if patient["prediction"] == "Autistic" %}
+
+                <div class="notice warning-notice">
+
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+
+                    <div>
+
+                        <h3>
+                            Review Recommended
+                        </h3>
+
+                        <p>
+                            The screening result indicates that further
+                            professional evaluation may be appropriate.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+            {% else %}
+
+                <div class="notice success-notice">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    <div>
+
+                        <h3>
+                            Screening Completed
+                        </h3>
+
+                        <p>
+                            The screening result does not indicate autism
+                            according to this AI screening assessment.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            {% endif %}
+
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================================
+         DISCLAIMER
+         ================================================= -->
+
+    <section class="disclaimer">
+
+        <i class="fa-solid fa-circle-info"></i>
+
+        <div>
+
+            <strong>
+                Important Notice
+            </strong>
+
+            <p>
+                This AI screening result is intended for screening and
+                informational purposes only. It is not a medical diagnosis.
+                Please consult a qualified healthcare professional for
+                clinical evaluation and diagnosis.
+            </p>
+
+        </div>
+
+    </section>
+
+
+</div>
+
+
+<script src="{{ url_for('static', filename='js/single_report.js') }}"></script>
+
+</body>
+
+</html>

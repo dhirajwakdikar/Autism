@@ -1,162 +1,568 @@
-/* ==========================================
-   Autism Vision AI
-   Result Page CSS
-========================================== */
+/* =========================================================
+   AUTISM VISION AI
+   PREDICTION RESULT PAGE
+   ========================================================= */
 
-body{
-    background:#f4f8fb;
-    font-family:'Poppins',sans-serif;
+* {
+    box-sizing: border-box;
 }
 
-/* Card */
-
-.card{
-    border:none;
-    border-radius:20px;
-    overflow:hidden;
-    transition:.3s;
+body {
+    margin: 0;
+    background: #eef4ff;
+    font-family: "Poppins", Arial, sans-serif;
+    color: #172033;
 }
 
-.card:hover{
-    transform:translateY(-5px);
-    box-shadow:0 20px 40px rgba(0,0,0,.15);
+
+/* =========================================================
+   MAIN PAGE
+   ========================================================= */
+
+.result-page {
+    width: 100%;
+    min-height: 100vh;
+    padding: 35px 20px;
 }
 
-/* Header */
 
-.card-header{
-    background:linear-gradient(135deg,#0d6efd,#4dabf7);
-    padding:25px;
+/* =========================================================
+   MAIN CONTAINER
+   ========================================================= */
+
+.result-container {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 22px;
+    padding: 32px;
+    box-shadow: 0 15px 45px rgba(30, 64, 175, 0.12);
 }
 
-.card-header h2{
-    font-weight:700;
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.result-header {
+    text-align: center;
+    padding-bottom: 22px;
+    border-bottom: 1px solid #dbe3ef;
 }
 
-/* Table */
+        border-radius: 20px;
+        transition: width 0.5s ease;
 
-.table th{
-    width:40%;
-    color:#0d6efd;
-    font-weight:600;
-}
-
-.table td{
-    font-weight:500;
-}
-
-/* Uploaded Image */
-
-img{
-    border-radius:15px;
-    border:4px solid #0d6efd;
-    padding:5px;
-}
-
-/* Prediction Cards */
-
-.prediction-box{
-
-    background:white;
-
-    border-radius:15px;
-
-    padding:25px;
-
-    margin:15px 0;
-
-    box-shadow:0 10px 20px rgba(0,0,0,.08);
-
-    transition:.3s;
-
-}
-
-.prediction-box:hover{
-
-    transform:translateY(-8px);
-
-}
-
-.prediction-box h5{
-
-    font-weight:600;
-
-}
-
-.prediction-box h4{
-
-    font-weight:700;
-
-}
-
-/* Progress */
-
-.progress{
-
-    border-radius:50px;
-
-    overflow:hidden;
-
-}
-
-.progress-bar{
-
-    font-size:16px;
-
-    font-weight:600;
-
-}
-
-/* Recommendation */
-
-.alert{
-
-    border-radius:15px;
-
-    font-size:16px;
-
-}
-
-.alert ul{
-
-    margin-bottom:0;
-
-}
-
-/* Buttons */
-
-.btn{
-
-    border-radius:50px;
-
-    padding:12px 30px;
-
-    font-weight:600;
-
-    transition:.3s;
-
-}
-
-.btn:hover{
-
-    transform:scale(1.05);
-
-}
-
-/* Responsive */
-
-@media(max-width:768px){
-
-    .prediction-box{
-
-        margin-bottom:20px;
-
+.result-header h1 {
+    /* Tiered fill colors */
+    .confidence-fill.high {
+        background: linear-gradient(90deg, #16a34a, #10b981); /* green */
     }
 
-    img{
+    .confidence-fill.medium {
+        background: linear-gradient(90deg, #f59e0b, #f97316); /* amber/orange */
+    }
 
-        width:220px;
+    .confidence-fill.low {
+        background: linear-gradient(90deg, #ef4444, #fca5a5); /* red */
+    }
 
+    .confidence-tier {
+        display: inline-block;
+        margin-top: 8px;
+        padding: 6px 10px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .confidence-tier.high {
+        color: #064e3b;
+        background: rgba(16,185,129,0.12);
+    }
+
+    .confidence-tier.medium {
+        color: #92400e;
+        background: rgba(245,158,11,0.08);
+    }
+
+    .confidence-tier.low {
+        color: #7f1d1d;
+        background: rgba(239,68,68,0.06);
+    }
+    margin: 0;
+    color: #2563eb;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.result-header p {
+    margin: 5px 0 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   SCREENING CARD
+   ========================================================= */
+
+.screening-card {
+    margin-top: 25px;
+    padding: 25px;
+    background: #f7faff;
+    border: 1px solid #d9e3f2;
+    border-radius: 16px;
+    text-align: center;
+}
+
+.section-label {
+    color: #53657d;
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+
+/* =========================================================
+   PREDICTION BADGES
+   ========================================================= */
+
+.prediction-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 22px;
+    border-radius: 30px;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.prediction-badge.not-autistic {
+    color: #087443;
+    background: #d9fbe8;
+}
+
+.prediction-badge.autistic {
+    color: #b42318;
+    background: #ffe1e1;
+}
+
+
+/* =========================================================
+   CONFIDENCE
+   ========================================================= */
+
+.confidence-section {
+    margin-top: 18px;
+}
+
+.confidence-label {
+    display: block;
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 3px;
+}
+
+.confidence-value {
+    display: block;
+    color: #2563eb;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.confidence-bar {
+    width: 100%;
+    height: 9px;
+    background: #e2e8f0;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.confidence-fill {
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        #2563eb,
+        #0ea5e9
+    );
+    border-radius: 20px;
+    transition: width 0.5s ease;
+}
+
+
+/* =========================================================
+   SECTION TITLE
+   ========================================================= */
+
+.patient-section {
+    margin-top: 28px;
+}
+
+.section-title {
+    color: #2563eb;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 14px;
+}
+
+.section-title i {
+    margin-right: 7px;
+}
+
+
+/* =========================================================
+   PATIENT GRID
+   ========================================================= */
+
+.patient-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 13px;
+}
+
+.patient-item {
+    background: #f8faff;
+    border: 1px solid #d9e2ef;
+    border-radius: 12px;
+    padding: 15px 16px;
+    min-height: 76px;
+    transition: 0.2s ease;
+}
+
+.patient-item:hover {
+    border-color: #9dbcf5;
+    box-shadow: 0 5px 15px rgba(37, 99, 235, 0.08);
+}
+
+.patient-label {
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    margin-bottom: 6px;
+}
+
+.patient-label i {
+    color: #2563eb;
+    margin-right: 5px;
+}
+
+.patient-value {
+    color: #111827;
+    font-size: 15px;
+    font-weight: 600;
+    word-break: break-word;
+}
+
+
+/* =========================================================
+   SCREENING SCORES
+   ========================================================= */
+
+.scores-section {
+    margin-top: 28px;
+}
+
+.scores-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+}
+
+.score-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: #f7faff;
+    border: 1px solid #dbe4f0;
+}
+
+.score-item span {
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.score-item strong {
+    color: #2563eb;
+    font-size: 15px;
+}
+
+
+/* =========================================================
+   IMPORTANT NOTICE
+   ========================================================= */
+
+.important-notice {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+    padding: 17px;
+    background: #fff7ed;
+    border-left: 4px solid #f04438;
+    border-radius: 8px;
+}
+
+.notice-icon {
+    color: #c43224;
+    font-size: 17px;
+    padding-top: 2px;
+}
+
+.important-notice h4 {
+    margin: 0 0 5px;
+    color: #b42318;
+    font-size: 14px;
+}
+
+.important-notice p {
+    margin: 0;
+    color: #9a3412;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   ACTION BUTTONS
+   ========================================================= */
+
+.result-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid #dbe3ef;
+}
+
+
+/* IMPORTANT:
+   These styles use .result-btn instead of .btn so Bootstrap
+   cannot override them.
+*/
+
+.result-btn {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-width: 145px;
+    min-height: 46px;
+
+    padding: 11px 18px;
+
+    border: none !important;
+    border-radius: 10px !important;
+
+    color: #ffffff !important;
+    text-decoration: none !important;
+
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    box-shadow: 0 7px 18px rgba(37, 99, 235, 0.20);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        opacity 0.2s ease;
+}
+
+.result-btn:hover {
+    color: #ffffff !important;
+    text-decoration: none !important;
+    transform: translateY(-3px);
+    box-shadow: 0 11px 25px rgba(37, 99, 235, 0.28);
+}
+
+.result-btn:active {
+    transform: translateY(-1px);
+}
+
+
+/* New Prediction */
+
+.new-btn {
+    background: linear-gradient(
+        135deg,
+        #2563eb,
+        #1d4ed8
+    ) !important;
+}
+
+
+/* Print */
+
+.print-btn {
+    background: linear-gradient(
+        135deg,
+        #0ea5e9,
+        #0284c7
+    ) !important;
+}
+
+
+/* Dashboard */
+
+.dashboard-btn {
+    background: linear-gradient(
+        135deg,
+        #2563eb,
+        #0891b2
+    ) !important;
+}
+
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+.result-footer {
+    text-align: center;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #dbe3ef;
+}
+
+.result-footer h3 {
+    margin: 0;
+    color: #172033;
+    font-size: 16px;
+}
+
+.result-footer p {
+    margin: 5px 0;
+    color: #7c8ca5;
+    font-size: 11px;
+}
+
+.result-footer span {
+    color: #7c8ca5;
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   PRINT
+   ========================================================= */
+
+@media print {
+
+    body {
+        background: #ffffff;
+    }
+
+    .sidebar {
+        display: none !important;
+    }
+
+    main.content {
+        margin-left: 0 !important;
+        width: auto !important;
+    }
+
+    .result-page {
+        padding: 0;
+    }
+
+    .result-container {
+        max-width: 100%;
+        box-shadow: none;
+        border-radius: 0;
+        padding: 20px;
+    }
+
+    .result-actions {
+        display: none !important;
+    }
+
+    .important-notice {
+        break-inside: avoid;
+    }
+
+    .patient-item,
+    .screening-card,
+    .scores-section {
+        break-inside: avoid;
+    }
+
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+    .result-page {
+        padding: 15px;
+    }
+
+    .result-container {
+        padding: 22px;
+    }
+
+    .patient-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .scores-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .result-actions {
+        flex-wrap: wrap;
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 520px) {
+
+    .result-container {
+        padding: 17px;
+        border-radius: 15px;
+    }
+
+    .result-header h1 {
+        font-size: 25px;
+    }
+
+    .patient-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .scores-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .result-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .result-btn {
+        width: 100%;
+    }
+
+    .screening-card {
+        padding: 18px;
     }
 
 }

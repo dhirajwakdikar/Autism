@@ -1,288 +1,330 @@
-{% extends "base.html" %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
 
-{% block title %}Home | Autism Vision AI{% endblock %}
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
-{% block css %}
-<link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
-{% endblock %}
+    <title>Autism Vision AI | Home</title>
 
-{% block content %}
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
-<!-- ===========================
-        HERO SECTION
-============================ -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/home.css') }}">
+</head>
 
-<section class="hero">
+<body>
 
-    <div class="container">
+    <!-- =====================================================
+         NAVBAR
+    ===================================================== -->
 
-        <div class="row align-items-center">
+    <nav class="navbar">
 
-            <!-- Left -->
+        <a href="{{ url_for('home') }}" class="logo">
 
-            <div class="col-lg-6">
+            <img
+                src="{{ url_for('static', filename='images/logo.png') }}"
+                alt="Autism Vision AI Logo">
 
-                <h5 class="text-primary fw-bold">
-                    Welcome to Autism Vision AI
-                </h5>
+            <span class="logo-text">
+                Autism Vision AI
+            </span>
 
-                <h1 class="display-4 fw-bold mt-3">
-                    AI Powered Autism Detection &
-                    Prediction System
-                </h1>
+        </a>
 
-                <p class="lead mt-4">
-                    Detect Autism using Artificial Intelligence,
-                    Deep Learning and Facial Recognition Technology.
-                    Our intelligent system helps parents and healthcare
-                    professionals with early autism screening.
-                </p>
 
-                <div class="mt-4">
+        <div class="nav-links">
 
-                    <!-- START DETECTION BUTTON -->
+            <a href="#features">
+                Features
+            </a>
 
-                    <a href="{{ url_for('login') }}" class="btn btn-primary btn-lg me-3">
+            <a href="#about">
+                About
+            </a>
 
-                        <i class="fa-solid fa-right-to-bracket"></i>
+            <a href="{{ url_for('login') }}"
+               class="login-btn">
 
-                        Start Detection
+                <i class="fa-solid fa-right-to-bracket"></i>
 
-                    </a>
+                Login
 
-                    <!-- LEARN MORE BUTTON -->
+            </a>
 
-                    <a href="{{ url_for('about') }}" class="btn btn-outline-primary btn-lg">
+        </div>
 
-                        <i class="fa-solid fa-circle-info"></i>
+    </nav>
 
-                        Learn More
 
-                    </a>
+    <!-- =====================================================
+         HERO
+    ===================================================== -->
 
-                </div>
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <div class="hero-badge">
+
+                <i class="fa-solid fa-shield-heart"></i>
+
+                AI-Powered Autism Screening
 
             </div>
 
-            <!-- Right -->
 
-            <div class="col-lg-6 text-center">
+            <h1>
+
+                Smarter Screening.
+
+                <span>
+                    Better Care.
+                </span>
+
+            </h1>
+
+
+            <p class="hero-description">
+
+                Autism Vision AI provides a simple,
+                structured and intelligent platform
+                for questionnaire-based autism screening.
+                Manage patient information, screening
+                results and reports in one secure place.
+
+            </p>
+
+
+            <div class="hero-buttons">
+
+                <a href="{{ url_for('login') }}"
+                   class="primary-btn">
+
+                    Get Started
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </a>
+
+
+                <a href="#features"
+                   class="secondary-btn">
+
+                    <i class="fa-solid fa-circle-info"></i>
+
+                    Learn More
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- HERO IMAGE -->
+
+        <div class="hero-image-wrapper">
+
+            <div class="hero-image-bg"></div>
+
+
+            <div class="hero-image-card">
 
                 <img
                     src="{{ url_for('static', filename='images/hero.png') }}"
-                    class="img-fluid hero-image"
-                    alt="Autism AI">
+                    alt="Child using Autism Vision AI"
+                    class="hero-image">
+
+            </div>
+
+
+            <div class="floating-card floating-one">
+
+                <i class="fa-solid fa-clipboard-check"></i>
+
+                <div>
+
+                    <strong>
+                        Structured Screening
+                    </strong>
+
+                    <span>
+                        AQ-based questionnaire
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="floating-card floating-two">
+
+                <i class="fa-solid fa-chart-line"></i>
+
+                <div>
+
+                    <strong>
+                        Clear Results
+                    </strong>
+
+                    <span>
+                        Easy to review
+                    </span>
+
+                </div>
 
             </div>
 
         </div>
 
-    </div>
+    </section>
 
-</section>
 
-<!-- ===========================
-        FEATURES
-============================ -->
+    <!-- =====================================================
+         FEATURES
+    ===================================================== -->
 
-<section class="features py-5">
+    <section class="features"
+             id="features">
 
-    <div class="container">
+        <div class="section-heading">
 
-        <div class="text-center mb-5">
-
-            <h2 class="fw-bold">
-                Our Features
+            <h2>
+                Everything You Need
             </h2>
 
             <p>
-                Modern AI Technologies for Autism Detection
+                A clean and organized platform designed
+                to make autism screening management easier.
             </p>
 
         </div>
 
-        <div class="row">
 
-            <div class="col-md-3">
+        <div class="feature-grid">
 
-                <div class="feature-card">
 
-                    <i class="fa-solid fa-brain fa-3x text-primary mb-3"></i>
+            <div class="feature-card">
 
-                    <h4>AI Prediction</h4>
+                <div class="feature-icon">
 
-                    <p>
-                        Deep Learning powered autism prediction with high accuracy.
-                    </p>
+                    <i class="fa-solid fa-user-doctor"></i>
 
                 </div>
 
+                <h3>
+                    Patient Screening
+                </h3>
+
+                <p>
+                    Enter patient information and complete
+                    the autism screening questionnaire
+                    through a structured workflow.
+                </p>
+
             </div>
 
-            <div class="col-md-3">
 
-                <div class="feature-card">
+            <div class="feature-card">
 
-                    <i class="fa-solid fa-camera fa-3x text-success mb-3"></i>
+                <div class="feature-icon">
 
-                    <h4>Face Detection</h4>
-
-                    <p>
-                        Detect facial features using AI-powered computer vision.
-                    </p>
+                    <i class="fa-solid fa-list-check"></i>
 
                 </div>
 
+                <h3>
+                    AQ Questionnaire
+                </h3>
+
+                <p>
+                    Use the Autism Spectrum Quotient based
+                    questions to organize screening responses
+                    and calculate screening results.
+                </p>
+
             </div>
 
-            <div class="col-md-3">
 
-                <div class="feature-card">
+            <div class="feature-card">
 
-                    <i class="fa-solid fa-chart-line fa-3x text-warning mb-3"></i>
+                <div class="feature-icon">
 
-                    <h4>Reports</h4>
-
-                    <p>
-                        Generate professional prediction reports instantly.
-                    </p>
+                    <i class="fa-solid fa-file-medical"></i>
 
                 </div>
 
-            </div>
+                <h3>
+                    Patient Reports
+                </h3>
 
-            <div class="col-md-3">
-
-                <div class="feature-card">
-
-                    <i class="fa-solid fa-lock fa-3x text-danger mb-3"></i>
-
-                    <h4>Secure</h4>
-
-                    <p>
-                        All healthcare information remains safe and encrypted.
-                    </p>
-
-                </div>
+                <p>
+                    Review screening information and
+                    generated results through a convenient
+                    reporting interface.
+                </p>
 
             </div>
+
 
         </div>
 
-    </div>
+    </section>
 
-</section>
 
-<!-- ===========================
-      HOW IT WORKS
-============================ -->
+    <!-- =====================================================
+         ABOUT / CTA
+    ===================================================== -->
 
-<section class="workflow py-5 bg-light">
+    <section class="cta"
+             id="about">
 
-    <div class="container">
+        <div>
 
-        <div class="text-center">
-
-            <h2 class="fw-bold">
-                How It Works
+            <h2>
+                Ready to Begin Screening?
             </h2>
 
             <p>
-                Four Simple Steps
+                Sign in to access your Autism Vision AI dashboard.
             </p>
 
         </div>
 
-        <div class="row text-center mt-5">
 
-            <div class="col-md-3">
+        <a href="{{ url_for('login') }}"
+           class="cta-btn">
 
-                <h1>📷</h1>
+            Login to Dashboard
 
-                <h5>Upload Image</h5>
+            <i class="fa-solid fa-arrow-right"></i>
 
-            </div>
+        </a>
 
-            <div class="col-md-3">
+    </section>
 
-                <h1>🧠</h1>
 
-                <h5>AI Detection</h5>
+    <!-- =====================================================
+         FOOTER
+    ===================================================== -->
 
-            </div>
+    <footer>
 
-            <div class="col-md-3">
+        <span>
+            © 2026 Autism Vision AI
+        </span>
 
-                <h1>📊</h1>
+        <span>
+            AI-Powered Autism Screening Platform
+        </span>
 
-                <h5>Prediction</h5>
+    </footer>
 
-            </div>
 
-            <div class="col-md-3">
-
-                <h1>📄</h1>
-
-                <h5>Download Report</h5>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-<!-- ===========================
-       STATISTICS
-============================ -->
-
-<section class="stats py-5">
-
-    <div class="container">
-
-        <div class="row text-center">
-
-            <div class="col-md-3">
-
-                <h2 class="counter">98%</h2>
-
-                <p>Prediction Accuracy</p>
-
-            </div>
-
-            <div class="col-md-3">
-
-                <h2 class="counter">5000+</h2>
-
-                <p>Predictions Completed</p>
-
-            </div>
-
-            <div class="col-md-3">
-
-                <h2 class="counter">24/7</h2>
-
-                <p>System Availability</p>
-
-            </div>
-
-            <div class="col-md-3">
-
-                <h2 class="counter">100%</h2>
-
-                <p>Secure Platform</p>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-{% endblock %}
-
-{% block js %}
-<script src="{{ url_for('static', filename='js/home.js') }}"></script>
-{% endblock %}
+</body>
+</html>

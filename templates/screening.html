@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Patient Screening | Autism Vision AI</title>
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/screening.css') }}">
+</head>
+
+<body>
+
+<div class="screening-page">
+
+    <!-- HEADER -->
+    <header class="screening-header">
+
+        <div class="header-left">
+
+            <a href="{{ url_for('dashboard') }}" class="back-btn">
+                <i class="fa-solid fa-arrow-left"></i>
+            </a>
+
+            <div>
+                <h1>Patient Screening</h1>
+                <p>AQ-10 questionnaire-based autism screening</p>
+            </div>
+
+        </div>
+
+        <div class="user-box">
+            <i class="fa-solid fa-circle-user"></i>
+            <span>{{ session.get('username', 'User') }}</span>
+        </div>
+
+    </header>
+
+
+    <!-- MAIN -->
+    <main class="screening-container">
+
+        <!-- PROGRESS -->
+        <div class="progress-card">
+
+            <div class="progress-top">
+
+                <div>
+                    <h2>Patient Information & AQ-10</h2>
+                    <p>Enter patient information and answer all 10 questions.</p>
+                </div>
+
+                <span>10 Questions</span>
+
+            </div>
+
+            <div class="progress-bar">
+                <div id="progress"></div>
+            </div>
+
+        </div>
+
+
+        <!-- SCREENING FORM -->
+        <form id="screeningForm"
+              method="POST"
+              action="{{ url_for('screening') }}">
+
+
+            <!-- ==================================================
+                 PATIENT INFORMATION
+            =================================================== -->
+
+            <section class="form-card">
+
+                <div class="card-title">
+
+                    <div class="title-icon">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+
+                    <div>
+                        <h2>Patient Information</h2>
+                        <p>Enter the patient's basic information.</p>
+                    </div>
+
+                </div>
+
+
+                <div class="form-grid">
+
+                    <!-- NAME -->
+                    <div class="form-group">
+
+                        <label for="patient_name">
+                            Patient Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="patient_name"
+                            name="patient_name"
+                            placeholder="Enter patient name"
+                            required>
+
+                    </div>
+
+
+                    <!-- AGE -->
+                    <div class="form-group">
+
+                        <label for="age">
+                            Age
+                        </label>
+
+                        <input
+                            type="number"
+                            id="age"
+                            name="age"
+                            min="1"
+                            max="100"
+                            placeholder="Enter age"
+                            required>
+
+                    </div>
+
+
+                    <!-- GENDER -->
+                    <div class="form-group">
+
+                        <label for="gender">
+                            Gender
+                        </label>
+
+                        <select id="gender"
+                                name="gender"
+                                required>
+
+                            <option value="">
+                                Select gender
+                            </option>
+
+                            <option value="Male">
+                                Male
+                            </option>
+
+                            <option value="Female">
+                                Female
+                            </option>
+
+                            <option value="Other">
+                                Other
+                            </option>
+
+                            <option value="Prefer not to say">
+                                Prefer not to say
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- COUNTRY -->
+                    <div class="form-group">
+
+                        <label for="country">
+                            Country
+                        </label>
+
+                        <select id="country"
+                                name="country"
+                                required>
+
+                            <option value="">
+                                Select country
+                            </option>
+
+                            <option value="India">India</option>
+                            <option value="United States">United States</option>
+                            <option value="United Kingdom">United Kingdom</option>
+                            <option value="Canada">Canada</option>
+                            <option value="Australia">Australia</option>
+                            <option value="New Zealand">New Zealand</option>
+                            <option value="Germany">Germany</option>
+                            <option value="France">France</option>
+                            <option value="Italy">Italy</option>
+                            <option value="Spain">Spain</option>
+                            <option value="Brazil">Brazil</option>
+                            <option value="Mexico">Mexico</option>
+                            <option value="South Africa">South Africa</option>
+                            <option value="United Arab Emirates">
+                                United Arab Emirates
+                            </option>
+                            <option value="Saudi Arabia">
+                                Saudi Arabia
+                            </option>
+                            <option value="Singapore">
+                                Singapore
+                            </option>
+                            <option value="Malaysia">
+                                Malaysia
+                            </option>
+                            <option value="Japan">Japan</option>
+                            <option value="China">China</option>
+                            <option value="South Korea">South Korea</option>
+                            <option value="Other">Other</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- ETHNICITY -->
+                    <div class="form-group">
+
+                        <label for="ethnicity">
+                            Ethnicity
+                        </label>
+
+                        <select id="ethnicity"
+                                name="ethnicity"
+                                required>
+
+                            <option value="">
+                                Select ethnicity
+                            </option>
+
+                            <option value="Asian">
+                                Asian
+                            </option>
+
+                            <option value="Black or African">
+                                Black or African
+                            </option>
+
+                            <option value="White">
+                                White
+                            </option>
+
+                            <option value="Hispanic or Latino">
+                                Hispanic or Latino
+                            </option>
+
+                            <option value="Middle Eastern or North African">
+                                Middle Eastern or North African
+                            </option>
+
+                            <option value="Indigenous">
+                                Indigenous
+                            </option>
+
+                            <option value="Mixed or Multiple Ethnicities">
+                                Mixed or Multiple Ethnicities
+                            </option>
+
+                            <option value="Other">
+                                Other
+                            </option>
+
+                            <option value="Prefer not to say">
+                                Prefer not to say
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- RELATIONSHIP -->
+                    <div class="form-group">
+
+                        <label for="relationship">
+                            Relationship to Patient
+                        </label>
+
+                        <select id="relationship"
+                                name="relationship"
+                                required>
+
+                            <option value="">
+                                Select relationship
+                            </option>
+
+                            <option value="Self">
+                                Self
+                            </option>
+
+                            <option value="Parent">
+                                Parent
+                            </option>
+
+                            <option value="Guardian">
+                                Guardian
+                            </option>
+
+                            <option value="Sibling">
+                                Sibling
+                            </option>
+
+                            <option value="Relative">
+                                Relative
+                            </option>
+
+                            <option value="Teacher">
+                                Teacher
+                            </option>
+
+                            <option value="Healthcare Professional">
+                                Healthcare Professional
+                            </option>
+
+                            <option value="Other">
+                                Other
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- SCREENING DATE -->
+                    <div class="form-group">
+
+                        <label for="screening_date">
+                            Screening Date
+                        </label>
+
+                        <input
+                            type="date"
+                            id="screening_date"
+                            name="screening_date"
+                            required>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ==================================================
+                 AQ-10 QUESTIONNAIRE
+            =================================================== -->
+
+            <section class="form-card">
+
+                <div class="card-title">
+
+                    <div class="title-icon">
+                        <i class="fa-solid fa-clipboard-question"></i>
+                    </div>
+
+                    <div>
+                        <h2>AQ-10 Questionnaire</h2>
+
+                        <p>
+                            Select the response that best describes
+                            the patient.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="questions">
+
+
+                    <!-- Q1 -->
+                    <div class="question">
+
+                        <h3>
+                            1. I prefer to do things with others rather than on my own.
+                        </h3>
+
+                        <div class="options">
+
+                            <label>
+                                <input type="radio"
+                                       name="q1"
+                                       value="yes"
+                                       required>
+                                Yes
+                            </label>
+
+                            <label>
+                                <input type="radio"
+                                       name="q1"
+                                       value="no">
+                                No
+                            </label>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Q2 -->
+                    <div class="question">
+
+                        <h3>
+                            2. I prefer to do things the same way over and over again.
+                        </h3>
+
+                        <div class="options">
+
+                            <label>
+                                <input type="radio"
+                                       name="q2"
+                                       value="yes"
+                                       required>
+                                Yes
+                            </label>
+
+                            <label>
+                                <input type="radio"
+                                       name="q2"
+                                       value="no">
+                                No
+                            </label>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Q3 -->
+                    <div class="question">
+
+                        <h3>
+                            3. If I try to imagine something, I find it very easy to create a picture in my mind.
+                        </h3>
+
+                        <div class="options">
+
+                            <label>
+                                <input type="radio"
+                                       name="q3"
+                                       value="yes"
+                                       required>
+                                Yes
+                            </label>
+
+                            <label>
+                                <input type="radio"
+                                       name="q3"
+                                       value="no">
+                                No
+                            </label>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Q4 -->
+                    <div class="question">
+
+                        <h3>
+                            4. I frequently get so strongly absorbed in one thing that I lose sight of other things.
+                        </h3>
+
+                        <div class="options">
+
+                            <label>
+                                <input type="radio"
+                                       name="q4"
+                                       value="yes"
+                                       required>
+                                Yes
+                            </label>
+
+                            <label>
+                                <input type="radio"
+                                       name="q4"
+                                       value="no">
+                                No
+                            </label>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Q5 -->
+                    <div class="question">
+
+                        <h3>
+                            5. I often notice small sounds when others do not.
+                        </h3>
+
+                        <div class="options">
+
+                            <label>
+                                <input type="radio"
+                                       name="q5"
+                                       value="yes"
+                                       required>
+                                Yes
+                            </label>
+
+                            <label>
+                                <input type="radio"
+                                       name="q5"
+                                       value="no">
+                                No
+                            </label>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Q6 -->
+                    <div class="question">
+
+                        <h3>
+                            6. I usually notice car number plates or similar strings of information.
+                        </h3>
+
+                        <div class="options">
+
+                            <label>
+                                <input type="radio"
+                                       name="q6"
+                                       value="yes"
+                                       required>
+                                Yes
+                            </label>
+
+                            <label>
+                                <input type="radio"
+                                       name="q6"
+                                       value="no">
+                                No
+                            </label>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Q7 -->
+                    <div class="question">
+
+                        <h3>
+                            7. Other people frequently tell me that what I have said is impolite, even though I think it is polite.
+                        </h3>
+
+                        <div class="options">
+
+                            <label>
+                                <input type="radio"
+                                       name="q7"
+                                       value="yes"
+                                       required>
+                                Yes
+                            </label>
+
+                            <label>
+                                <input type="radio"
+                                       name="q7"
+                                       value="no">
+                                No
+                            </label>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Q8 -->
+                    <div class="question">
+
+                        <h3>
+                            8. When I am reading a story, I find it difficult to work out the characters' intentions.
+                        </h3>
+
+                        <div class="options">
+
+                            <label>
+                                <input type="radio"
+                                       name="q8"
+                                       value="yes"
+                                       required>
+                                Yes
+                            </label>
+
+                            <label>
+                                <input type="radio"
+                                       name="q8"
+                                       value="no">
+                                No
+                            </label>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Q9 -->
+                    <div class="question">
+
+                        <h3>
+                            9. I am fascinated by numbers.
+                        </h3>
+
+                        <div class="options">
+
+                            <label>
+                                <input type="radio"
+                                       name="q9"
+                                       value="yes"
+                                       required>
+                                Yes
+                            </label>
+
+                            <label>
+                                <input type="radio"
+                                       name="q9"
+                                       value="no">
+                                No
+                            </label>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Q10 -->
+                    <div class="question">
+
+                        <h3>
+                            10. I find it difficult to work out people's intentions.
+                        </h3>
+
+                        <div class="options">
+
+                            <label>
+                                <input type="radio"
+                                       name="q10"
+                                       value="yes"
+                                       required>
+                                Yes
+                            </label>
+
+                            <label>
+                                <input type="radio"
+                                       name="q10"
+                                       value="no">
+                                No
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ACTIONS -->
+            <div class="form-actions">
+
+                <a href="{{ url_for('dashboard') }}"
+                   class="cancel-btn">
+                    Cancel
+                </a>
+
+                <button type="submit"
+                        class="submit-btn"
+                        id="submitBtn">
+
+                    <span>Submit Screening</span>
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </main>
+
+</div>
+
+
+<script src="{{ url_for('static', filename='js/screening.js') }}"></script>
+
+</body>
+</html>

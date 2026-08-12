@@ -1,7 +1,7 @@
-/* ==========================================
-   Autism Vision AI
-   Global CSS
-========================================== */
+/* ==========================================================
+   AUTISM VISION AI
+   Professional UI
+========================================================== */
 
 *{
     margin:0;
@@ -17,29 +17,122 @@ body{
 
     font-family:'Poppins',sans-serif;
 
-    background:#F5F9FF;
+    background:#eef4ff;
 
-    color:#1E293B;
+    color:#222;
 
     overflow-x:hidden;
 
 }
 
-/* Links */
-
-a{
-
-    text-decoration:none;
-
+:root {
+    --bg: #eef4ff;
+    --surface: #ffffff;
+    --surface-soft: #f8fbff;
+    --primary: #2563eb;
+    --primary-dark: #174fc7;
+    --text: #111827;
+    --muted: #64748b;
+    --border: #dbe3ef;
 }
 
-/* Navbar */
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 240px;
+    height: 100vh;
+    padding: 30px 20px;
+    background: linear-gradient(180deg, var(--primary), #1857d8);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    z-index: 1000;
+}
+
+.sidebar .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.sidebar .logo h2 {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0;
+    line-height: 1.1;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sidebar ul li a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    color: #e5efff;
+    text-decoration: none;
+    transition: background 0.25s ease, transform 0.25s ease, color 0.25s ease;
+}
+
+.sidebar ul li a:hover,
+.sidebar ul li a.active {
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+    transform: translateX(2px);
+}
+
+.sidebar ul li a.active {
+    background: #ffffff;
+    color: var(--primary);
+}
+
+.sidebar ul li a i {
+    min-width: 20px;
+    text-align: center;
+}
+
+.content {
+    margin-left: 240px;
+    min-height: 100vh;
+    padding: 30px 36px 40px;
+}
+
+@media (max-width: 992px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        padding: 22px 18px;
+    }
+
+    .content {
+        margin-left: 0;
+        padding: 20px 18px 30px;
+    }
+}
+
+/* ================= NAVBAR ================= */
 
 .navbar{
 
-    background:linear-gradient(90deg,#2563EB,#0EA5E9);
+    background:#ffffff;
 
-    padding:15px 0;
+    box-shadow:0 5px 20px rgba(0,0,0,.08);
+
+    padding:15px 40px;
+
+    transition:.4s;
 
 }
 
@@ -49,13 +142,15 @@ a{
 
     font-weight:700;
 
-    color:white !important;
+    color:#2563eb!important;
 
 }
 
 .nav-link{
 
-    color:white !important;
+    color:#444!important;
+
+    font-weight:500;
 
     margin-left:15px;
 
@@ -65,73 +160,257 @@ a{
 
 .nav-link:hover{
 
-    color:#E0F2FE !important;
+    color:#2563eb!important;
 
 }
 
-.btn-light{
+/* ================= BUTTONS ================= */
 
-    border-radius:10px;
+.btn{
 
-    font-weight:600;
+    border-radius:12px;
+
+    transition:.4s;
 
 }
 
-/* Footer */
+.btn-primary{
 
-footer{
+    background:#2563eb;
 
-    background:#0F172A;
+    border:none;
+
+}
+
+.btn-primary:hover{
+
+    background:#1d4ed8;
+
+    transform:translateY(-3px);
+
+    box-shadow:0 12px 25px rgba(37,99,235,.25);
+
+}
+
+.btn-success{
+
+    border:none;
+
+    border-radius:12px;
+
+}
+
+/* ================= CARDS ================= */
+
+.card{
+
+    border:none;
+
+    border-radius:20px;
+
+    background:#fff;
+
+    box-shadow:0 15px 40px rgba(0,0,0,.08);
+
+    transition:.4s;
+
+}
+
+.card:hover{
+
+    transform:translateY(-8px);
+
+}
+
+/* ================= TABLE ================= */
+
+.table{
+
+    border-radius:15px;
+
+    overflow:hidden;
+
+}
+
+.table thead{
+
+    background:#2563eb;
 
     color:white;
 
-    text-align:center;
+}
 
-    padding:20px;
+/* ================= ALERT ================= */
 
-    margin-top:50px;
+.alert{
+
+    border:none;
+
+    border-radius:15px;
 
 }
 
-/* Utility Classes */
+/* ================= FORM ================= */
 
-.section-title{
+.form-control,
+.form-select{
 
-    font-size:40px;
+    border-radius:12px;
+
+    padding:12px;
+
+    border:1px solid #ddd;
+
+}
+
+.form-control:focus,
+.form-select:focus{
+
+    border-color:#2563eb;
+
+    box-shadow:0 0 10px rgba(37,99,235,.15);
+
+}
+
+/* ================= DASHBOARD ================= */
+
+.dashboard-card{
+
+    background:white;
+
+    border-radius:20px;
+
+    padding:30px;
+
+    text-align:center;
+
+    box-shadow:0 15px 30px rgba(0,0,0,.08);
+
+    transition:.4s;
+
+}
+
+.dashboard-card:hover{
+
+    transform:translateY(-8px);
+
+}
+
+.dashboard-card i{
+
+    font-size:45px;
+
+    color:#2563eb;
+
+    margin-bottom:15px;
+
+}
+
+.dashboard-card h2{
+
+    font-size:35px;
 
     font-weight:700;
 
-    text-align:center;
+}
 
-    margin-bottom:20px;
+.dashboard-card p{
+
+    color:#666;
 
 }
 
-.section-subtitle{
+/* ================= FOOTER ================= */
 
-    color:#64748B;
+.footer{
 
-    text-align:center;
+    margin-top:80px;
 
-    margin-bottom:40px;
+    background:#111827;
 
-}
+    color:white;
 
-/* Animation */
-
-.fade-in{
-
-    animation:fadeIn .8s ease;
+    padding:50px 20px;
 
 }
 
-@keyframes fadeIn{
+.footer h4{
+
+    color:#60a5fa;
+
+}
+
+.footer p{
+
+    color:#d1d5db;
+
+}
+
+/* ================= SCROLL BUTTON ================= */
+
+#scrollTop{
+
+    position:fixed;
+
+    right:25px;
+
+    bottom:25px;
+
+    width:50px;
+
+    height:50px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:#2563eb;
+
+    color:white;
+
+    font-size:20px;
+
+    cursor:pointer;
+
+    display:none;
+
+    z-index:999;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.25);
+
+    transition:.4s;
+
+}
+
+#scrollTop:hover{
+
+    transform:translateY(-5px);
+
+}
+
+/* ================= IMAGE ================= */
+
+img{
+
+    max-width:100%;
+
+}
+
+/* ================= ANIMATION ================= */
+
+.fade-up{
+
+    animation:fadeUp .8s ease;
+
+}
+
+@keyframes fadeUp{
 
     from{
 
         opacity:0;
 
-        transform:translateY(25px);
+        transform:translateY(50px);
 
     }
 
@@ -145,20 +424,26 @@ footer{
 
 }
 
-/* Responsive */
+/* ================= RESPONSIVE ================= */
 
 @media(max-width:768px){
 
-    .section-title{
+.navbar{
 
-        font-size:30px;
+padding:15px;
 
-    }
+}
 
-    .navbar-brand{
+.dashboard-card{
 
-        font-size:24px;
+margin-bottom:20px;
 
-    }
+}
+
+.footer{
+
+text-align:center;
+
+}
 
 }

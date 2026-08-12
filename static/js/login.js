@@ -1,68 +1,136 @@
-// ==========================================
-// Autism Vision AI
-// Login & Register JavaScript
-// ==========================================
+/* =========================================================
+   AUTISM VISION AI - LOGIN JAVASCRIPT
+   ========================================================= */
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    // ==========================
-    // Password Toggle
-    // ==========================
 
-    const passwordField = document.getElementById("password");
-    const toggleBtn = document.getElementById("togglePassword");
+    /* =====================================================
+       PASSWORD SHOW / HIDE
+       ===================================================== */
 
-    if (passwordField && toggleBtn) {
+    const passwordInput =
+        document.getElementById("password");
 
-        toggleBtn.addEventListener("click", function () {
+    const passwordToggle =
+        document.getElementById("passwordToggle");
 
-            const icon = this.querySelector("i");
 
-            if (passwordField.type === "password") {
+    if (passwordInput && passwordToggle) {
 
-                passwordField.type = "text";
+        passwordToggle.addEventListener("click", function () {
+
+            const icon =
+                passwordToggle.querySelector("i");
+
+
+            if (passwordInput.type === "password") {
+
+                // Show password
+                passwordInput.type = "text";
 
                 icon.classList.remove("fa-eye");
+
                 icon.classList.add("fa-eye-slash");
+
+                passwordToggle.setAttribute(
+                    "aria-label",
+                    "Hide password"
+                );
+
+                passwordToggle.setAttribute(
+                    "title",
+                    "Hide password"
+                );
 
             } else {
 
-                passwordField.type = "password";
+                // Hide password
+                passwordInput.type = "password";
 
                 icon.classList.remove("fa-eye-slash");
+
                 icon.classList.add("fa-eye");
 
+                passwordToggle.setAttribute(
+                    "aria-label",
+                    "Show password"
+                );
+
+                passwordToggle.setAttribute(
+                    "title",
+                    "Show password"
+                );
             }
 
         });
 
     }
 
-    // ==========================
-    // Loading Button
-    // ==========================
 
-    const form = document.querySelector("form");
+    /* =====================================================
+       LOGIN FORM
+       ===================================================== */
 
-    if (form) {
+    const loginForm =
+        document.getElementById("loginForm");
 
-        form.addEventListener("submit", function () {
+    const loginBtn =
+        document.getElementById("loginBtn");
 
-            const submitBtn = form.querySelector("button[type='submit']");
 
-            if (submitBtn) {
+    if (loginForm && loginBtn) {
 
-                submitBtn.disabled = true;
+        loginForm.addEventListener("submit", function () {
 
-                submitBtn.innerHTML = `
-                    <span class="spinner-border spinner-border-sm"></span>
-                    Please Wait...
-                `;
+            /*
+             * Do not disable the button permanently.
+             * Flask needs to receive the form normally.
+             */
 
-            }
+            loginBtn.disabled = true;
+
+            loginBtn.querySelector("i").className =
+                "fa-solid fa-spinner fa-spin";
+
+            loginBtn.querySelector("span").textContent =
+                "Signing In...";
 
         });
 
     }
+
+
+    /* =====================================================
+       REMOVE FLASH MESSAGE AUTOMATICALLY
+       ===================================================== */
+
+    const flashMessages =
+        document.querySelectorAll(".flash-message");
+
+
+    flashMessages.forEach(function (message) {
+
+        setTimeout(function () {
+
+            message.style.opacity = "0";
+
+            message.style.transform =
+                "translateY(-5px)";
+
+            message.style.transition =
+                "opacity 0.3s ease, transform 0.3s ease";
+
+
+            setTimeout(function () {
+
+                message.remove();
+
+            }, 300);
+
+        }, 5000);
+
+    });
+
 
 });

@@ -1,0 +1,128 @@
+/* =========================================================
+   AUTISM VISION AI - REGISTER PAGE
+   ========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    min-height: 100%;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: radial-gradient(circle at top left, rgba(37, 99, 235, 0.18), transparent 30%),
+                linear-gradient(180deg, #f8fbff 0%, #eef4ff 100%);
+    color: #102a43;
+}
+
+.container {
+    width: min(100%, 920px);
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.register-card {
+    position: relative;
+    overflow: hidden;
+    background: #ffffff;
+    border-radius: 28px;
+    padding: 42px 48px;
+    box-shadow: 0 30px 90px rgba(15, 23, 42, 0.12);
+}
+
+.register-card::before {
+    content: '';
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background: rgba(37, 99, 235, 0.08);
+    top: -100px;
+    right: -100px;
+}
+
+.text-center h2 {
+    color: #102a43;
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.text-center p {
+    color: #64748b;
+    font-size: 15px;
+    margin-bottom: 30px;
+    line-height: 1.7;
+}
+
+.form-label {
+    font-weight: 700;
+    color: #102a43;
+    margin-bottom: 8px;
+    display: inline-flex;
+    gap: 8px;
+}
+
+.form-control,
+.form-select {
+    width: 100%;
+    min-height: 48px;
+    padding: 0 16px;
+    border-radius: 16px;
+    border: 1px solid #d4dce6;
+    background: #f8fbff;
+    color: #102a43;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+    outline: none;
+}
+
+.btn-primary {
+    width: 100%;
+    min-height: 52px;
+    border-radius: 16px;
+    font-size: 15px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #2563eb, #0ea5e9);
+    border: none;
+    color: white;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 35px rgba(37, 99, 235, 0.18);
+}
+
+.btn-outline-secondary {
+    border-radius: 16px;
+}
+
+.alert {
+    border-radius: 16px;
+}
+
+a {
+    color: #2563eb;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+    .register-card {
+        padding: 32px 28px;
+    }
+}

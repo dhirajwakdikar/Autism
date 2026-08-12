@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>About | Autism Vision AI</title>
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/about.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- =========================
+         HERO
+    ========================== -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <div class="brain-icon">
+                <i class="fa-solid fa-brain"></i>
+            </div>
+
+            <h1>Autism Vision AI</h1>
+
+            <p>
+                AI Powered Autism Screening System
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="{{ url_for('patient_info') }}"
+                   class="primary-btn">
+
+                    <i class="fa-solid fa-user-doctor"></i>
+
+                    Patient Screening
+
+                </a>
+
+                <a href="{{ url_for('dashboard') }}"
+                   class="secondary-btn">
+
+                    <i class="fa-solid fa-gauge-high"></i>
+
+                    Dashboard
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         OVERVIEW
+    ========================== -->
+
+    <section class="overview">
+
+        <h2>
+            <i class="fa-solid fa-circle-info"></i>
+            Project Overview
+        </h2>
+
+        <p>
+            Autism Vision AI is an Artificial Intelligence based healthcare
+            application that supports autism screening through the AQ-10
+            questionnaire and a trained Machine Learning model. The system
+            helps organize patient information, screening responses, and
+            prediction results in one application.
+        </p>
+
+    </section>
+
+
+    <!-- =========================
+         STATISTICS
+    ========================== -->
+
+    <section class="stats">
+
+        <div class="stat-card">
+
+            <i class="fa-solid fa-brain"></i>
+
+            <h3>AI</h3>
+
+            <p>Screening Support</p>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <i class="fa-solid fa-clipboard-check"></i>
+
+            <h3>10</h3>
+
+            <p>AQ-10 Questions</p>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <i class="fa-solid fa-file-medical"></i>
+
+            <h3>Reports</h3>
+
+            <p>Screening Reports</p>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <i class="fa-solid fa-user-check"></i>
+
+            <h3>Patient</h3>
+
+            <p>Screening Records</p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         FEATURES
+    ========================== -->
+
+    <section class="features">
+
+        <h2>
+            <i class="fa-solid fa-star"></i>
+            Key Features
+        </h2>
+
+
+        <div class="feature-grid">
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    <i class="fa-solid fa-brain"></i>
+                </div>
+
+                <h3>AI Prediction</h3>
+
+                <p>
+                    Generate a screening prediction using the application's
+                    trained Machine Learning model.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    <i class="fa-solid fa-clipboard-check"></i>
+                </div>
+
+                <h3>AQ-10 Screening</h3>
+
+                <p>
+                    Complete the AQ-10 questionnaire and record the patient's
+                    screening responses.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+                <h3>Patient Information</h3>
+
+                <p>
+                    Record important patient information together with the
+                    screening questionnaire.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    <i class="fa-solid fa-file-medical"></i>
+                </div>
+
+                <h3>Screening Reports</h3>
+
+                <p>
+                    View screening results and generate detailed reports
+                    for future reference.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                </div>
+
+                <h3>History</h3>
+
+                <p>
+                    View previous screening results and patient screening
+                    history.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+
+                <h3>Secure Data</h3>
+
+                <p>
+                    Patient information and screening records are stored
+                    securely within the application.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         WORKFLOW
+    ========================== -->
+
+    <section class="workflow">
+
+        <h2>
+            <i class="fa-solid fa-diagram-project"></i>
+            How It Works
+        </h2>
+
+
+        <div class="steps">
+
+
+            <div class="step">
+
+                <div class="circle">1</div>
+
+                <h3>Login</h3>
+
+                <p>
+                    Access your Autism Vision AI dashboard.
+                </p>
+
+            </div>
+
+
+            <div class="arrow">
+                <i class="fa-solid fa-arrow-right"></i>
+            </div>
+
+
+            <div class="step">
+
+                <div class="circle">2</div>
+
+                <h3>Patient Information</h3>
+
+                <p>
+                    Enter the patient's basic information.
+                </p>
+
+            </div>
+
+
+            <div class="arrow">
+                <i class="fa-solid fa-arrow-right"></i>
+            </div>
+
+
+            <div class="step">
+
+                <div class="circle">3</div>
+
+                <h3>AQ-10 Test</h3>
+
+                <p>
+                    Complete all ten screening questions.
+                </p>
+
+            </div>
+
+
+            <div class="arrow">
+                <i class="fa-solid fa-arrow-right"></i>
+            </div>
+
+
+            <div class="step">
+
+                <div class="circle">4</div>
+
+                <h3>AI Result</h3>
+
+                <p>
+                    View the screening prediction and report.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer class="footer">
+
+        <h3>Autism Vision AI</h3>
+
+        <p>
+            AI Powered Autism Screening System using Machine Learning
+            and the AQ-10 questionnaire.
+        </p>
+
+
+        <div class="footer-links">
+
+            <a href="{{ url_for('dashboard') }}">
+                <i class="fa-solid fa-house"></i>
+                Dashboard
+            </a>
+
+
+            <a href="{{ url_for('patient_info') }}">
+                <i class="fa-solid fa-user-doctor"></i>
+                Patient Screening
+            </a>
+
+
+            <a href="{{ url_for('reports') }}">
+                <i class="fa-solid fa-file-medical"></i>
+                Reports
+            </a>
+
+        </div>
+
+
+        <hr>
+
+
+        <p class="copyright">
+            © 2026 Autism Vision AI. All Rights Reserved.
+        </p>
+
+    </footer>
+
+</div>
+
+
+<script src="{{ url_for('static', filename='js/about.js') }}"></script>
+
+</body>
+
+</html>

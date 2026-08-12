@@ -1,0 +1,591 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+
+/* ==========================================
+   PAGE
+========================================== */
+
+.profile-page {
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 40px 20px;
+
+    position: relative;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            135deg,
+            #eaf2ff 0%,
+            #dbeafe 45%,
+            #c7f0ff 100%
+        );
+}
+
+
+/* ==========================================
+   FLOATING ANIMATION
+========================================== */
+
+.floating-circle {
+    position: absolute;
+
+    border-radius: 50%;
+
+    background: rgba(37, 99, 235, 0.10);
+
+    pointer-events: none;
+
+    animation: floating 8s ease-in-out infinite;
+}
+
+.circle-one {
+    width: 220px;
+    height: 220px;
+
+    top: -80px;
+    left: -70px;
+}
+
+.circle-two {
+    width: 300px;
+    height: 300px;
+
+    right: -100px;
+    bottom: -120px;
+
+    animation-delay: 2s;
+}
+
+.circle-three {
+    width: 100px;
+    height: 100px;
+
+    top: 25%;
+    right: 15%;
+
+    background: rgba(14, 165, 233, 0.08);
+
+    animation-delay: 4s;
+}
+
+@keyframes floating {
+
+    0% {
+        transform: translateY(0) scale(1);
+    }
+
+    50% {
+        transform: translateY(-25px) scale(1.05);
+    }
+
+    100% {
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* ==========================================
+   PROFILE CARD
+========================================== */
+
+.profile-card {
+    width: 100%;
+    max-width: 900px;
+
+    background: rgba(255, 255, 255, 0.96);
+
+    border-radius: 28px;
+
+    box-shadow:
+        0 25px 70px rgba(30, 64, 175, 0.18);
+
+    overflow: hidden;
+
+    position: relative;
+    z-index: 2;
+
+    animation: cardAppear 0.8s ease;
+}
+
+@keyframes cardAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ==========================================
+   HEADER
+========================================== */
+
+.profile-header {
+    text-align: center;
+
+    padding: 35px 30px 25px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #2563eb,
+            #3b82f6
+        );
+
+    color: white;
+
+    position: relative;
+}
+
+
+.back-btn {
+    position: absolute;
+
+    top: 20px;
+    left: 22px;
+
+    color: white;
+
+    text-decoration: none;
+
+    font-size: 14px;
+
+    padding: 8px 14px;
+
+    border-radius: 20px;
+
+    transition: 0.3s;
+}
+
+.back-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+
+    color: white;
+
+    transform: translateX(-3px);
+}
+
+
+.profile-icon {
+    width: 80px;
+    height: 80px;
+
+    margin: 10px auto 15px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 50%;
+
+    background: white;
+
+    color: #2563eb;
+
+    font-size: 34px;
+
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.15);
+
+    animation: iconPulse 3s infinite;
+}
+
+@keyframes iconPulse {
+
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.06);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+
+.profile-header h1 {
+    font-size: 30px;
+    font-weight: 700;
+
+    margin-bottom: 5px;
+}
+
+.profile-header p {
+    margin: 0;
+
+    opacity: 0.9;
+
+    font-size: 14px;
+}
+
+
+/* ==========================================
+   CONTENT
+========================================== */
+
+.profile-content {
+    padding: 35px 45px 40px;
+
+    text-align: center;
+}
+
+
+.profile-avatar {
+    width: 95px;
+    height: 95px;
+
+    margin: 0 auto 12px;
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #eff6ff;
+
+    color: #2563eb;
+
+    font-size: 38px;
+
+    border: 4px solid #dbeafe;
+}
+
+
+.profile-content h2 {
+    font-size: 24px;
+
+    color: #172033;
+
+    margin-bottom: 3px;
+}
+
+
+.username {
+    color: #64748b;
+
+    margin-bottom: 30px;
+}
+
+
+/* ==========================================
+   INFORMATION GRID
+========================================== */
+
+.info-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 15px;
+
+    text-align: left;
+}
+
+
+.info-box {
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 18px;
+
+    border-radius: 15px;
+
+    background: #f8fafc;
+
+    border: 1px solid #e2e8f0;
+
+    transition: 0.3s;
+}
+
+.info-box:hover {
+    transform: translateY(-4px);
+
+    background: #eff6ff;
+
+    border-color: #bfdbfe;
+
+    box-shadow:
+        0 8px 20px rgba(37, 99, 235, 0.08);
+}
+
+
+.info-icon {
+    min-width: 45px;
+    height: 45px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 12px;
+
+    background: #dbeafe;
+
+    color: #2563eb;
+
+    font-size: 18px;
+}
+
+
+.info-box span {
+    display: block;
+
+    color: #64748b;
+
+    font-size: 12px;
+
+    margin-bottom: 4px;
+}
+
+
+.info-box strong {
+    display: block;
+
+    color: #1e293b;
+
+    font-size: 14px;
+
+    word-break: break-word;
+}
+
+
+/* ==========================================
+   ACCOUNT STATUS
+========================================== */
+
+.account-status {
+    margin-top: 25px;
+
+    padding: 18px;
+
+    border-radius: 15px;
+
+    background: #f0fdf4;
+
+    border: 1px solid #bbf7d0;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    text-align: left;
+}
+
+
+.status-icon {
+    width: 45px;
+    height: 45px;
+
+    min-width: 45px;
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #dcfce7;
+
+    color: #16a34a;
+}
+
+
+.account-status strong {
+    color: #166534;
+
+    font-size: 15px;
+}
+
+
+.account-status p {
+    margin: 3px 0 0;
+
+    color: #64748b;
+
+    font-size: 12px;
+}
+
+
+.status-badge {
+    margin-left: auto;
+
+    background: #22c55e;
+
+    color: white;
+
+    padding: 6px 13px;
+
+    border-radius: 20px;
+
+    font-size: 12px;
+
+    font-weight: 600;
+}
+
+
+/* ==========================================
+   ACTION BUTTONS
+========================================== */
+
+.profile-actions {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 15px;
+
+    margin-top: 28px;
+}
+
+
+.action-btn {
+    padding: 12px 22px;
+
+    border-radius: 10px;
+
+    text-decoration: none;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    transition: 0.3s;
+}
+
+
+.primary-btn {
+    background: #2563eb;
+
+    color: white;
+
+    box-shadow:
+        0 8px 20px rgba(37, 99, 235, 0.2);
+}
+
+.primary-btn:hover {
+    background: #1d4ed8;
+
+    color: white;
+
+    transform: translateY(-3px);
+}
+
+
+.logout-btn {
+    background: #fee2e2;
+
+    color: #dc2626;
+}
+
+.logout-btn:hover {
+    background: #dc2626;
+
+    color: white;
+
+    transform: translateY(-3px);
+}
+
+
+/* ==========================================
+   ALERT
+========================================== */
+
+.alert {
+    margin: 20px 40px 0;
+
+    border-radius: 10px;
+}
+
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 768px) {
+
+    .profile-card {
+        max-width: 95%;
+    }
+
+    .profile-content {
+        padding: 30px 25px;
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-header h1 {
+        font-size: 25px;
+    }
+
+    .profile-actions {
+        flex-direction: column;
+    }
+
+    .action-btn {
+        width: 100%;
+    }
+
+    .account-status {
+        align-items: flex-start;
+    }
+
+    .status-badge {
+        display: none;
+    }
+}
+
+
+@media (max-width: 480px) {
+
+    .profile-page {
+        padding: 20px 10px;
+    }
+
+    .profile-card {
+        border-radius: 20px;
+    }
+
+    .profile-header {
+        padding: 30px 20px 20px;
+    }
+
+    .profile-content {
+        padding: 25px 18px;
+    }
+
+    .back-btn {
+        font-size: 12px;
+    }
+}
